@@ -115,10 +115,43 @@ dialog{border:1px solid #a12b51}dialog::backdrop{background:#07030cdc}
 </style>
 <dialog id="variants"><small>SPECIAL EVENT</small><h2>NOAH TAKEOVER</h2><p>Choose a challenge. Each floor starts after a five-second break.</p><div id="modes"></div><button id="modeBack">Back</button></dialog>
 <dialog id="onlinePanel"><small>GLOBAL PRESENCE</small><h2>Who's online?</h2><p id="roster"></p><button id="onlineClose">Back</button></dialog>
+<style>
+#pairOpen,#loginPair,#pairing .subtle{border:1px solid #76536e;color:#a9f9ef;background:#241b31;padding:11px 14px;font-size:15px;cursor:pointer}
+#pairing{max-height:92dvh;overflow:auto}
+#pairing button{margin:4px auto}
+#pairing button:disabled{opacity:.6;cursor:wait}
+#pairing h2{font-size:31px}
+#pairing hr{border:0;border-top:1px solid #584057;margin:18px 0}
+#pairCode,#pairInput{text-align:center;font:700 clamp(15px,4vw,21px) monospace;letter-spacing:1px}
+#pairCode{color:#ffdd97;user-select:all}
+#pairStatus{color:#97f1ea;overflow-wrap:anywhere}
+#pairing [hidden]{display:none}
+#pairing p{font-size:15px;margin:10px 0}
+#pairing .danger{color:#ff9caf}
+</style>
+<dialog id="pairing">
+<small>WRONG FLOOR / CROSS-DEVICE</small><h2>Link a browser</h2>
+<div id="sendBox" hidden>
+<p>On your other computer, open this game and enter the code. Anyone with the code can play as you.</p>
+<button id="issue">Create code</button>
+<div id="tokenBox" hidden>
+<input readonly id="pairCode" aria-label="Temporary code"><div id="expires"></div>
+<button id="copyPair">Copy code</button> <button id="cancelPair" class="subtle">Cancel code</button>
+</div>
+<hr></div>
+<form id="receiveBox">
+<label>Code from your other computer<input id="pairInput" autocomplete="off" spellcheck="false" placeholder="Paste code here" maxlength="50" required></label>
+<p>Use the other computer’s nickname, title and streaks. Your previous local profile stays separate.</p>
+<button id="redeem">Link this browser</button>
+</form>
+<div id="manageBox" hidden><p id="linkedCount"></p><button id="revoke" class="subtle danger">Disconnect linked browsers</button></div>
+<div id="leaveBox" hidden><p>This browser shares the original player’s scores. Disconnect here to return to local profiles.</p><button id="leave" class="subtle danger">Disconnect this browser</button></div>
+<p role="status" id="pairStatus"></p>
+<button id="pairClose" class="subtle">Back</button></dialog>
 <dialog id="login"><small>WRONG FLOOR / NOAH TAKEOVER</small><h2>Who's riding?</h2>
 <form id="usernameForm"><label>Username<input id="username" maxlength="18" required autocomplete="off" placeholder="Enter a nickname"></label><button>Continue</button></form>
-<p id="loginHint">Use a nickname. When connected, your name, online status and streaks are visible worldwide. One account per browser.</p><div id="players"></div>
-<button class="subtle" id="cancelName" hidden>Back</button></dialog>
+<p id="loginHint">Use a nickname. When connected, your name, online status and streaks are visible worldwide. Use a code to share your game account across browsers.</p><div id="players"></div>
+<button id="loginPair">Enter link code</button> <button class="subtle" id="cancelName" hidden>Back</button></dialog>
 <dialog id="rankings"><small id="scope">THIS DEVICE</small><h2>Leaderboard</h2><div class="actions"><button class="subtle" id="rankNormal">Normal</button><button class="subtle" id="rankNoah">Noah Mode</button></div>
 <table id="leaders"><thead><tr><th>#</th><th>Player</th><th>Current</th><th>Best</th></tr></thead><tbody id="scores"></tbody></table><button id="rankClose">Back to lobby</button></dialog>
 <div id="rest" hidden><span>NEXT FLOOR</span><strong id="upNext"></strong><b id="secondsLeft"></b><div id="result"></div></div>
@@ -131,7 +164,7 @@ dialog{border:1px solid #a12b51}dialog::backdrop{background:#07030cdc}
 <div id="medal"></div>
 <button id="start">PLAY NORMAL <span>30 SEC / FLOOR</span></button>
 <button id="event"><small>SPECIAL EVENT</small><strong>NOAH TAKEOVER</strong><span>10 NOAH MODES • PICK YOUR CHAOS</span></button>
-<div class="actions"><button id="rankOpen">Leaderboard</button><button id="practiceOpen">Practice a floor</button></div>
+<div class="actions"><button id="pairOpen">Link browsers</button><button id="rankOpen">Leaderboard</button><button id="practiceOpen">Practice a floor</button></div>
 <p>WASD to move · Mouse to look · Space to jump · L for lobby<br>Touch joystick · Drag to look · Tap Jump</p>
 <div id="practicePanel" hidden><h3>Practice</h3><p>Repeat a floor with any event. Best streaks and titles are paused.</p>
 <label>Floor<select id="pickFloor"></select></label>
@@ -55271,11 +55304,14 @@ try{
  if(Array.isArray(saved.players))profiles=saved.players.filter(u=>u&&typeof u.name==='string'&&u.normal&&u.noah);
  selected=saved.selected||'';
 }catch{storageError()}
+let linkedAccount=false;
 function persist(){
+ if(linkedAccount)return;
  try{localStorage.setItem(storageKey,JSON.stringify({players:profiles,selected:current.name}))}catch{storageError()}
 }
 function record(){return noahMode?current.noah:current.normal}
 function choosePlayer(raw){
+ if(linkedAccount)return;
  const name=raw.trim().replace(/\s+/g,' ').slice(0,18);
  if(!name){$('username').value='';$('username').focus();return}
  current=profiles.find(u=>u.name.toLowerCase()===name.toLowerCase());
@@ -55309,7 +55345,14 @@ function askPlayer(){
 $('usernameForm').onsubmit=e=>{e.preventDefault();choosePlayer($('username').value)};
 $('login').oncancel=e=>{if(!current)e.preventDefault()};
 $('cancelName').onclick=()=>$('login').close();
-$('account').onclick=askPlayer;
+$('receiveBox').onsubmit=e=>e.preventDefault();
+function openPair(){
+ $('pairStatus').textContent=cloud.controls?'':'Waiting for Firebase. Check your internet connection and database rules.';
+ cloud.controls?.();$('pairing').showModal()
+}
+$('pairOpen').onclick=$('loginPair').onclick=openPair;
+$('pairClose').onclick=()=>$('pairing').close();
+$('account').onclick=()=>linkedAccount?openPair():askPlayer();
 // Optional Firebase web config. On Firebase Hosting the project is detected automatically.
 const firebaseConfig={"apiKey":"AIzaSyDYuxI4cLLsNDlJor-OLY1YFlOju_b6uKM","authDomain":"wrong-floor-a8db7.firebaseapp.com","databaseURL":"https://wrong-floor-a8db7-default-rtdb.firebaseio.com","projectId":"wrong-floor-a8db7","storageBucket":"wrong-floor-a8db7.firebasestorage.app","messagingSenderId":"159132445839","appId":"1:159132445839:web:ceb972a567a044e9bc14fa"};
 const cloud={ready:false,uid:null,rows:{normal:[],noah:[]},online:{},mode:'normal',save:null};
@@ -55323,8 +55366,8 @@ function redraw(){
 function onlineBoard(key){
  return cloud.rows[key].map(v=>({uid:v.uid,name:v.name,[key]:{best:v.best,now:v.now}}))
 }
-function syncProfile(){
- if(current&&cloud.save)cloud.save(current)
+function syncProfile(action){
+ if(current&&cloud.save)cloud.save(current,action)
 }
 async function connect(){
  let cfg=firebaseConfig;
@@ -55338,45 +55381,207 @@ async function connect(){
  const instance=app.initializeApp(cfg),login=auth.getAuth(instance);
  await login.authStateReady();
  const user=login.currentUser||(await auth.signInAnonymously(login)).user;
- const uid=cloud.uid=user.uid,store=db.getDatabase(instance);
- const ref=path=>db.ref(store,path);
- let session=null,connected=false,blocked=false;
- const fail=err=>{blocked=true;cloud.ready=false;redraw();$('live').textContent='Firebase • '+(err?.code||'Check database rules');$('roster').textContent='Check Realtime Database rules and database URL. Local scores still work.'};
- // Each tab has its own connection. Disconnecting one tab leaves other tabs online.
- async function announce(){
-  if(!current||!connected||session)return;
-  const link=session=db.push(ref('presence/'+uid));
-  await db.onDisconnect(link).remove();
-  if(session!==link||!connected)return;
-  await db.set(link,current.name);
-  if(session===link&&!blocked){cloud.ready=true;redraw()}
+// Each installation keeps its own Firebase Auth sign-in. Only game data is linked.
+const device=user.uid,store=db.getDatabase(instance),ref=path=>db.ref(store,path);
+let uid=cloud.uid=device,session=null,connected=false,blocked=false,joining=false;
+let issued='',stopTicket,stopGrant,offset=0,subscriptions=[],busy=false,expTimer;
+const remember='wrongFloor.link.'+device;
+const status=s=>$('pairStatus').textContent=s;
+const access=id=>ref('access/'+id+'/'+device);
+const score=k=>ref('scores/'+k+'/'+uid);
+function fail(err){
+ blocked=true;cloud.ready=false;redraw();
+ $('live').textContent='Firebase • '+(err?.code||'Check rules');
+ $('roster').textContent='Check Realtime Database rules and database URL.';
+}
+function resetTicket(){
+ clearInterval(expTimer);stopTicket?.();stopTicket=null;issued='';
+ $('tokenBox').hidden=true;$('pairCode').value='';$('issue').hidden=false
+}
+async function cancelTicket(){
+ const code=issued;resetTicket();
+ if(code)await db.remove(ref('codes/'+code))
+}
+function controls(){
+ const linked=uid!==device;
+ $('sendBox').hidden=linked||!current;
+ $('receiveBox').hidden=linked;
+ $('leaveBox').hidden=!linked;
+ $('manageBox').hidden=linked||!current;
+ $('account').textContent=linked?current.name+' · Linked':current?current.name+' · Switch player':'Choose player';
+ if(!linked&&current&&connected)db.get(ref('access/'+device)).then(s=>{
+  $('linkedCount').textContent='Linked browsers • '+s.size;
+  $('revoke').hidden=!s.exists()
+ }).catch(()=>{$('manageBox').hidden=true;status('Publish the new Realtime Database rules to enable linking.')})
+}
+function quitLinked(){
+ stopGrant?.();stopGrant=null;subscriptions.forEach(fn=>fn());subscriptions=[];
+ try{localStorage.removeItem(remember)}catch{}
+ location.reload()
+}
+async function announce(){
+ if(!current||!connected||session||joining)return;
+ const id=uid,link=session=ref('presence/'+id+'/'+device+'_'+db.push(ref('presence/'+id)).key);
+ await db.onDisconnect(link).remove();
+ if(session!==link||!connected||id!==uid)return;
+ await db.set(link,current.name);
+ if(session===link&&!blocked){cloud.ready=true;redraw()}
+}
+db.onValue(ref('.info/serverTimeOffset'),s=>offset=s.val()||0);
+db.onValue(ref('.info/connected'),snap=>{
+ connected=!!snap.val();
+ if(connected){announce().catch(fail);if($('pairing').open){status('');controls()}}
+ else{session=null;cloud.ready=false;redraw();if($('pairing').open)status('Waiting for Firebase…')}
+});
+db.onValue(ref('presence'),snap=>{
+ cloud.online={};snap.forEach(person=>{person.forEach(tab=>{cloud.online[person.key]=tab.val()})});redraw()
+},fail);
+for(const k of ['normal','noah']){
+ const top=db.query(ref('scores/'+k),db.orderByChild('best'),db.limitToLast(100));
+ db.onValue(top,snap=>{
+  const rows=[];snap.forEach(row=>{rows.push({...row.val(),uid:row.key})});
+  cloud.rows[k]=rows;redraw()
+ },fail)
+}
+// Live updates go to the lobby immediately. A completed floor changes only its own mode.
+const keysOfScore=['normal','noah'];
+function adopt(k,row){
+ if(!row||!current||current.name!==row.name)return;
+ current[k]={now:row.now,best:row.best};
+ if(row.title&&(!title||row.title==='Noah Witness'||(row.title==='The Wrong Noah'&&title!=='Noah Witness')))current.title=title=row.title;
+ if(!started||phase==='lift'){
+  if(!practice&&k===(noahMode?'noah':'normal')){streak=row.now;bestStreak=row.best;updateStreak()}
+  menuStats();showTitle()
  }
- db.onValue(ref('.info/connected'),snap=>{
-  connected=!!snap.val();
-  if(connected)announce().catch(fail);
-  else{session=null;cloud.ready=false;redraw()}
- });
- db.onValue(ref('presence'),snap=>{
-  cloud.online={};snap.forEach(person=>{person.forEach(tab=>{cloud.online[person.key]=tab.val()})});redraw()
- },fail);
- for(const k of ['normal','noah']){
-  const top=db.query(ref('scores/'+k),db.orderByChild('best'),db.limitToLast(100));
-  db.onValue(top,snap=>{
-   const rows=[];snap.forEach(row=>{rows.push({...row.val(),uid:row.key})});
-   cloud.rows[k]=rows;redraw()
-  },fail)
- }
- // A transaction preserves a higher record when a second tab is open.
- cloud.save=profile=>{
-  const name=profile.name;
-  if(!session)announce().catch(fail);
-  else if(cloud.ready)db.set(session,name).catch(fail);
-  for(const k of ['normal','noah']){
-   const {now,best}=profile[k];
-   db.runTransaction(ref('scores/'+k+'/'+uid),old=>({name,now,best:Math.max(best,old?.best||0)})).catch(fail)
+ persist()
+}
+function follow(){
+ subscriptions.forEach(fn=>fn());
+ subscriptions=keysOfScore.map(k=>db.onValue(score(k),s=>{
+  if(uid!==device&&s.exists()&&current.name!==s.val().name){
+   current.name=s.val().name;controls()
   }
+  adopt(k,s.val())
+ },fail))
+}
+async function attach(owner){
+ if(!owner||owner===device)throw Error('self');
+ joining=true;
+ try{
+  if(!(await db.get(access(owner))).exists())throw Error('revoked');
+  const rows=await Promise.all(keysOfScore.map(k=>db.get(ref('scores/'+k+'/'+owner))));
+  if(!rows.every(s=>s.exists()))throw Error('missing');
+  if(started)throw Error('busy');
+  if(session){const old=session;session=null;await db.remove(old)}
+  subscriptions.forEach(fn=>fn());subscriptions=[];
+  uid=cloud.uid=owner;linkedAccount=true;
+  current={name:rows[0].val().name,normal:{now:0,best:0},noah:{now:0,best:0},title:''};
+  title='';keysOfScore.forEach((k,i)=>adopt(k,rows[i].val()));
+  try{localStorage.setItem(remember,owner)}catch{storageError()}
+  stopGrant=db.onValue(access(owner),snap=>{if(!snap.exists())quitLinked()},quitLinked);
+  $('login').close();$('pairing').close();$('pairInput').value='';
+  controls();menuStats();showTitle();follow()
+ }finally{joining=false;announce().catch(fail)}
+}
+let saving=Promise.resolve();
+cloud.save=(profile,action)=>{
+ if(joining)return;
+ const id=uid,name=profile.name,badge=profile.title||'';
+ const snapshot={normal:{...profile.normal},noah:{...profile.noah}};
+ const mode=noahMode?'noah':'normal';
+ saving=saving.then(async()=>{
+  if(id!==uid||joining)return;
+  if(!session)announce().catch(fail);
+  else if(cloud.ready&&action==null)db.set(session,name).catch(fail);
+  await Promise.all((action==null?keysOfScore:[mode]).map(async k=>{
+   const local=snapshot[k],path=score(k);
+   const result=await db.runTransaction(path,old=>{
+    const same=old&&old.name===name;
+    const now=action==null?(same?old.now:local.now):action===0?0:(same?old.now:local.now-action)+action;
+    return {name,now,best:Math.max(now,local.best,old?.best||0),title:badge||(same&&old.title)||''}
+   },{applyLocally:false});
+   if(id===uid&&action==null)adopt(k,result.snapshot.val())
+  }));
+  if(action==null&&id===uid)follow()
+ }).catch(fail)
+};
+function task(fn){
+ return async e=>{
+  e?.preventDefault();
+  if(busy)return;
+  if(!connected){status('Connect to Firebase first.');return}
+  busy=true;status('Connecting…');
+  try{await fn()}catch(err){
+   status(({self:'Use the code on a different browser.',revoked:'This link is no longer active.',missing:'Profile not ready. Try again after the first computer is online.',invalid:'Invalid, expired or already used code. Create a new one.'})[err.message]||'Link failed. Check the code and publish the updated Firebase rules.')
+  }finally{busy=false}
+ }
+}
+$('issue').onclick=task(async()=>{
+ if(!current||uid!==device)return;
+ await saving;if(blocked)throw Error('rules');
+ await cancelTicket();
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ const code=Array.from(crypto.getRandomValues(new Uint8Array(20)),n=>alphabet[n%32]).join('');
+ const ticket=ref('codes/'+code);
+ await db.set(ticket,{owner:device,created:db.serverTimestamp()});
+ issued=code;const until=Date.now()+offset+300000;
+ $('issue').hidden=true;$('tokenBox').hidden=false;
+ $('pairCode').value=code.match(/.{4}/g).join('-');status('');
+ const tick=()=>{
+  const n=Math.max(0,Math.ceil((until-Date.now()-offset)/1000));
+  $('expires').textContent='Expires in '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+  if(!n){cancelTicket().catch(()=>{});status('Expired. Create a new code.')}
  };
- syncProfile()
+ tick();expTimer=setInterval(tick,500);
+ stopTicket=db.onValue(ticket,s=>{
+  if(issued!==code)return;
+  if(!s.exists()){resetTicket();status('Code used or closed.');controls()}
+  else if(s.val().guest){clearInterval(expTimer);$('tokenBox').hidden=true;status('Code claimed. Finishing link…')}
+ },()=>{resetTicket();status('Code no longer available.')})
+});
+$('cancelPair').onclick=task(async()=>{await cancelTicket();status('Code cancelled.')});
+$('copyPair').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('pairCode').value);status('Copied. Paste on the other computer.')}
+ catch{$('pairCode').select();status('Press Ctrl+C or choose Copy.')}
+};
+$('receiveBox').onsubmit=task(async()=>{
+ const code=$('pairInput').value.toUpperCase().replace(/[\s-]/g,'');
+ if(!/^[A-HJ-NP-Z2-9]{20}$/.test(code))throw Error('invalid');
+ const ticket=ref('codes/'+code);
+ // A server-validated single-writer claim prevents two devices using one ticket.
+ const snap=await db.get(ticket),info=snap.val();
+ if(!info||info.created+300000<=Date.now()+offset||info.guest&&info.guest!==device)throw Error('invalid');
+ if(info.owner===device)throw Error('self');
+ await saving;
+ if(!info.guest)await db.set(db.child(ticket,'guest'),device);
+ await db.set(access(info.owner),code);
+ await attach(info.owner);
+ await db.remove(ticket).catch(()=>{})
+});
+$('leave').onclick=task(async()=>{
+ if(uid!==device&&confirm('Disconnect this browser and return to local profiles?')){
+  if(session)await db.remove(session);
+  await db.remove(access(uid))
+ }else status('')
+});
+$('revoke').onclick=task(async()=>{
+ if(uid===device&&confirm('Disconnect all other browsers from this account?')){
+  await cancelTicket();
+  const updates={};(await db.get(ref('access/'+uid))).forEach(s=>{updates['access/'+uid+'/'+s.key]=null;if(s.val())updates['codes/'+s.val()]=null});
+  await db.update(db.ref(store),updates);controls();status('Other browsers disconnected.')
+ }else status('')
+});
+cloud.controls=controls;
+if($('pairing').open)controls();
+let remembered=null;try{remembered=localStorage.getItem(remember)}catch{}
+if(remembered&&/^[a-zA-Z0-9_-]+$/.test(remembered)&&!started){
+ try{await attach(remembered);return}catch(err){
+  if(err.message==='revoked')try{localStorage.removeItem(remember)}catch{}
+  $('loginHint').textContent='Could not restore link. Check your connection or enter a new code.'
+ }
+}
+syncProfile()
+
 }
 function leaderboard(key){
  cloud.mode=key;
@@ -55489,7 +55694,7 @@ function finishFloor(survived){
    else if(title!=='Noah Witness'&&(type===27||!title))title=type===27?'The Wrong Noah':'Noah Survivor';
    showTitle()
   }
-  Object.assign(record(),{now:streak,best:bestStreak});current.title=title;persist();syncProfile()
+  Object.assign(record(),{now:streak,best:bestStreak});current.title=title;persist();syncProfile(survived?bonus:0)
  }
  reason=survived?'Cleared! +'+bonus+' streak':reason||'Time’s up';
  updateStreak();startLift()
