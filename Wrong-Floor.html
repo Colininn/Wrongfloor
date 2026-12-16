@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Wrong Floor</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Wrong Floor • Noah Takeover</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#101425;color:#fff;font:16px system-ui;touch-action:none}canvas{display:block}#hud{position:absolute;top:20px;left:24px;right:24px;display:flex;justify-content:space-between;pointer-events:none}h1{font-size:22px;letter-spacing:3px;margin:0}#floor{color:#b3c9df;font-size:14px;margin-top:7px}#streak{font-size:14px;color:#ffca80;margin-top:5px}#timer{font-size:32px;font-variant-numeric:tabular-nums}#cue{position:absolute;top:100px;left:50%;transform:translateX(-50%);background:#111a2be8;border:1px solid #607080;padding:12px 24px;border-radius:12px;text-align:center;min-width:260px;font-size:22px;font-weight:800;pointer-events:none}#note{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);text-align:center;color:#d4e5f1;font-size:14px;width:50%;pointer-events:none}#cross{position:absolute;top:50%;left:50%;opacity:.5;pointer-events:none}#cover{position:absolute;inset:0;background:#101525;display:grid;place-content:center;text-align:center;padding:25px}#cover h2{font-size:clamp(40px,8vw,76px);margin:0;color:#ffcf86}#cover p{max-width:540px;line-height:1.6;color:#c6d6e6}button{padding:16px 30px;background:#ffca80;border:0;border-radius:12px;color:#172234;font-weight:bold;font-size:18px;touch-action:none}#stick{position:absolute;bottom:32px;left:32px;width:120px;height:120px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff50}#knob{position:absolute;width:48px;height:48px;border-radius:50%;background:#d5e9ff88;left:34px;top:34px;pointer-events:none}#jump{position:absolute;right:30px;bottom:45px;border-radius:50%;width:90px;height:90px;padding:0;background:#ffca80b8}#touch{display:none}@media(pointer:coarse){#touch{display:block}#note{bottom:23px;width:55%;font-size:12px}#cue{top:95px;font-size:18px}}
 .creator-credit{position:fixed;bottom:3px;left:0;right:0;text-align:center;font:12px system-ui;color:#fff4da;z-index:30;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -13,7 +13,131 @@
 #event{position:relative;isolation:isolate;overflow:hidden;width:min(440px,88vw);margin:14px 0 9px;padding:15px 12px 19px;border:2px solid #ff7f85;background:repeating-linear-gradient(135deg,#ffffff09 0 12px,transparent 12px 24px),linear-gradient(120deg,#73172d,#e43745 65%,#ad1937);box-shadow:0 5px 0 #4d0a1c,0 0 32px #ff30432a;border-radius:12px}
 #event strong{font:950 clamp(27px,6vw,49px)/1 system-ui;letter-spacing:-.04em;color:#fff8e5;text-shadow:0 3px 0 #83142b}#event small{font-size:11px;letter-spacing:.24em;color:#ffe1c4;background:#631023;padding:4px 10px;border-radius:4px}#event span{font-size:11px;letter-spacing:.08em;color:#ffe1db}#cover button:active{transform:translateY(3px)}
 @media(max-height:550px){#cover{align-content:start;padding:12px}#cover h2{font-size:44px;line-height:.9;margin:6px 0}#cover p{font-size:11px;margin:4px 0 7px}#start,#event{padding:9px 12px;margin:5px 0}#event strong{font-size:28px}}
-</style><div class="creator-credit">Made by Colin</div><div id="noah-fx"></div><button id="lobby-back" hidden>Lobby</button><div id="hud"><div><h1>WRONG FLOOR</h1><div id="floor">Elevator • Single player</div></div><div><div id="timer">0:30</div><div id="streak">Streak 0 · Best 0</div></div></div><div id="cue">Going up</div><div id="cross">+</div><div id="note">WASD to move · Mouse to look · Space to jump</div><div id="touch"><div id="stick"><div id="knob"></div></div><button id="jump">Jump</button></div><div id="cover"><div class="lobby-kicker">ELEVATOR SURVIVAL / 07 FLOORS</div><h2>WRONG<br>FLOOR</h2><p>One elevator. Seven unpredictable floors. Survive the challenge and keep your streak alive.</p><button id="start">PLAY NORMAL <span>30 SEC / FLOOR</span></button><button id="event"><small>SPECIAL EVENT</small><strong>NOAH MODE</strong><span>1.5× SPEED • 20 SEC / FLOOR</span></button><p>Computer — WASD, mouse, Space<br>iPad — left stick, drag right to look, Jump</p></div>
+</style><div class="creator-credit">Made by Colin</div><div id="noah-fx"></div><button id="lobby-back" hidden>Lobby</button><div id="hud"><div><h1>WRONG FLOOR</h1><div id="floor">Elevator • Single player</div><div id="badge" hidden></div></div><div><div id="timer">0:30</div><div id="streak">Streak 0 · Best 0</div></div></div><div id="cue">Going up</div><div id="cross">+</div><div id="note">WASD to move · Mouse to look · Space to jump</div><div id="touch"><div id="stick"><div id="knob"></div></div><button id="jump">Jump</button></div><style>
+#cover{background:radial-gradient(ellipse at 50% 34%,#293653,#0c1120 76%);padding:28px 16px 38px;align-content:safe center;touch-action:pan-y}
+#cover h2{font-size:clamp(54px,min(10.5vh,12vw),94px);letter-spacing:-.065em;line-height:.88;margin:15px 0 10px}
+#cover p{margin:6px 0 10px;max-width:430px;font-size:15px}
+#cover .lobby-kicker{font-size:13px;letter-spacing:.2em;color:#ffc97e}
+#cover button{cursor:pointer;transition:filter .16s,transform .16s}
+#cover button:hover{filter:brightness(1.13)}
+#cover button:focus-visible{outline:3px solid white;outline-offset:5px}
+#event small,#event span,#start span{font-size:13px}
+#event{margin:11px 0 17px}
+#event strong{font-size:clamp(32px,5.6vh,52px)}
+#practiceOpen,#close{background:#273249;color:#e1ecff;border:1px solid #50617d;font-size:15px;padding:11px 18px}
+#practicePanel{position:fixed;inset:0;background:#101728;overflow:auto;z-index:3;padding:24px;touch-action:pan-y}
+#practicePanel:not([hidden]){display:grid;align-content:safe center;justify-items:center;gap:16px}
+#practicePanel h3{font-size:36px;margin:0;color:#ffd390}
+#practicePanel label{text-align:left;font-weight:700}
+select{display:block;margin-top:6px;padding:14px;width:min(80vw,380px);font:17px system-ui;background:#283550;border:1px solid #73829b;color:white;border-radius:9px}
+#medal{color:#ffd686;font-weight:bold}
+#shade{position:fixed;inset:0;background:radial-gradient(circle,#06041133,#040519ef 72%);pointer-events:none;z-index:2}
+#hud{text-shadow:0 2px 4px #000;background:linear-gradient(#090f21ed,#090f2100);padding:15px 20px 38px;inset:0 0 auto;gap:8px}
+#floor{font-weight:800;color:#fff;font-size:clamp(15px,2vw,21px)}
+#badge{font-size:15px;color:#ffd58d;font-weight:bold;margin-top:4px}
+#timer{text-align:right;font-weight:900}#streak{white-space:nowrap}
+#popup{position:fixed;pointer-events:none;top:29%;left:50%;transform:translate(-50%,-50%);font:950 clamp(23px,4vw,52px)/1.1 system-ui;letter-spacing:-.035em;text-align:center;color:#ffdc94;text-shadow:0 3px 0 #11162a,0 0 12px #000;background:#11182cea;border:2px solid #ffdc94;border-radius:12px;padding:12px 22px;z-index:5;width:max-content;max-width:92vw;animation:pop .24s ease-out}
+#popup.dramatic{background:#9a1633ef;border-color:#ff847d;color:white}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.72);opacity:.1}}
+#cue{top:auto;bottom:10%;width:max-content;max-width:80vw;font-size:clamp(16px,2.3vw,23px);padding:10px 17px}
+#lobby-back{font-size:15px;right:18px;top:86px;cursor:pointer}
+#note{color:white;text-shadow:0 1px 4px black}
+#cross{transform:translate(-50%,-50%);color:white;text-shadow:0 0 3px black}
+#noah-fx{background:radial-gradient(ellipse,#f500001c,#eb001266)}
+#liftIcon{height:52px;width:84px;display:block}
+@media(pointer:coarse){#note{display:none}#cue{bottom:155px}}
+@media(max-width:610px){#hud{padding:10px}h1{font-size:15px;letter-spacing:1px}#timer{font-size:23px}#streak{font-size:12px}#badge{font-size:13px}#lobby-back{top:65px;right:10px}#popup{top:33%}#cue{min-width:0}#cover .lobby-kicker{font-size:11px}}
+@media(max-height:700px){#liftIcon{display:none}#cover{padding:12px 10px 30px}#cover h2{font-size:52px}#event,#start{padding:10px}#cover p{font-size:13px}#event strong{font-size:32px}#note{display:none}}
+@media(max-height:480px){#cue{bottom:26px;max-width:45vw;font-size:14px}#popup{top:38%}#cover h2{font-size:38px}#cover p{display:none}#cover .lobby-kicker{display:none}#event,#start{margin:5px 0;padding:7px}}
+</style>
+<style>
+dialog{color:#fff6e3;background:#192338;border:1px solid #495c79;border-radius:20px;padding:clamp(18px,4vw,34px);width:min(460px,94vw);max-height:93dvh;text-align:center;touch-action:pan-y;box-shadow:0 20px 70px #0008}
+dialog::backdrop{background:#0b1020ef}
+dialog h2{font:950 clamp(28px,6vw,39px)/1 system-ui;letter-spacing:-.055em;margin:12px 0 18px}
+dialog p{color:#becde2;line-height:1.45;font-size:15px}
+dialog label{display:block;font-weight:bold;text-align:left}
+dialog input{width:100%;display:block;background:#0d1527;color:white;font:600 19px system-ui;border:1px solid #788ba7;border-radius:9px;padding:14px;margin:7px 0 13px}
+dialog button{cursor:pointer;font:800 16px system-ui;padding:12px 17px}
+dialog form button{width:100%}
+dialog button:hover,#cover button:hover{filter:brightness(1.12)}
+#account,#players button,.subtle,#practiceOpen,#rankOpen{color:#dfeaff;background:#273650;border:1px solid #536587;font-size:15px;padding:10px 15px;overflow-wrap:anywhere}
+#account{margin:5px auto}
+#players,.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#players{max-height:21vh;overflow:auto;touch-action:pan-y;margin:12px 0}
+#leaders{width:100%;border-collapse:collapse;margin:16px auto;font-variant-numeric:tabular-nums}
+#leaders td,#leaders th{padding:10px 5px;border-bottom:1px solid #35435b;overflow-wrap:anywhere}
+#leaders th{font-size:13px;color:#aabed9}
+#leaders td:nth-child(2){text-align:left;max-width:145px}
+#leaders td:last-child{font-weight:900;color:#ffcf83}
+#leaders tr.mine{background:#35405c}
+#rankNoah[aria-pressed=true]{background:#b72342;color:white}
+#rankNormal[aria-pressed=true]{background:#ffd38b;color:#131c2e}
+#rest{position:fixed;inset:0;z-index:6;pointer-events:none;display:grid;align-content:center;justify-items:center;background:radial-gradient(ellipse,#121629e8,#080c1c88);color:#fff6e3;text-align:center}
+#rest[hidden]{display:none}
+#rest strong{font:950 clamp(30px,6vw,78px)/1 system-ui;letter-spacing:-.05em;max-width:94vw;margin:14px auto}
+#rest b{font:950 clamp(48px,11vh,112px)/1 system-ui;color:#ffcb81}
+#rest span,dialog small{letter-spacing:3px;color:#ffad9f;font-weight:900}
+#result{font-weight:700;min-height:1.4em}
+#saveNote{color:#ffb68a;font-weight:600;font-size:14px;max-width:380px}
+#cover{grid-template-columns:minmax(0,480px)}
+@media(max-height:820px){#liftIcon{display:none}#cover h2{font-size:58px}#cover p{margin:4px 0;font-size:13px}}
+</style>
+<style>
+#cover,#practicePanel,dialog{background-color:#090811;background-image:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 45%,#42112a,#130d1b 58%,#080810 92%)}
+#cover{grid-template-columns:minmax(0,520px);overflow-x:hidden;isolation:isolate}
+#cover:before,#cover:after{position:fixed;z-index:-1;top:-12vh;bottom:-12vh;width:20vw;overflow:hidden;white-space:pre;content:"NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH\A NOAH";font:1000 italic 7vw/.94 system-ui;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px #ff294a45;transform:rotate(-9deg);left:-2vw}
+#cover:after{left:auto;right:-2vw;transform:rotate(9deg)}
+#cover #liftIcon{display:none}
+#cover .lobby-kicker{color:#ff7691;font:bold 14px monospace;letter-spacing:.18em}
+#cover h2{position:relative;width:100%;font:1000 clamp(48px,min(11vh,13vw),92px)/.86 system-ui;letter-spacing:-.075em;color:#fff7eb;text-shadow:3px 3px #741735;transform:skew(-5deg);margin:14px 0 18px}
+#cover h2 i{font-style:normal;display:inline-block;position:relative;color:#fc4770;text-shadow:-5px 1px #20edfd,6px 0 #fc133f;animation:glitch 1.65s steps(1) infinite}
+#cover h2 i:before,#cover h2 i:after{content:'G';position:absolute;inset:0;color:#fff;clip-path:inset(35% 0 46%);transform:translateX(-12px)}
+#cover h2 i:after{clip-path:inset(65% 0 22%);transform:translateX(9px)}
+#cover h2 em{position:absolute;left:74%;top:29%;transform:rotate(-15deg);font:1000 italic .47em/1 'Comic Sans MS',cursive;letter-spacing:-.07em;color:#ff3057;text-shadow:1px 2px #1f0411,-2px -1px #ffbece}
+#cover h2 em:after{content:'';display:block;height:.12em;background:#ff3057;transform:skew(-30deg) rotate(-4deg);border-radius:60%}
+@keyframes glitch{0%,65%,85%{transform:translate(0)}68%,82%{transform:translate(7px,-2px) skew(13deg);filter:hue-rotate(65deg)}74%{transform:translate(-8px,2px) skew(-9deg)}}
+#cover #event{cursor:pointer;box-shadow:0 6px #710720,0 0 38px #fc103836;border-color:#ff567d;border-radius:6px;transform:skew(-3deg);padding:14px}
+#cover #event strong{font-size:clamp(26px,5.3vh,40px)}
+#cover #start{background:#f9eedd;border-radius:6px;box-shadow:0 4px #926b78;border:0;transform:skew(-3deg)}
+#account,#live,#rankOpen,#practiceOpen,#cover .subtle{background:#211628;border:1px solid #65324a;color:#f5e3f2;padding:11px 14px;font-size:15px;cursor:pointer;border-radius:7px}
+#live{color:#71eee6}
+#cover .actions{align-items:center}
+dialog{border:1px solid #a12b51}dialog::backdrop{background:#07030cdc}
+#roster{overflow-wrap:anywhere;line-height:2;color:#94f7e6}
+#variants{width:min(570px,94vw)}
+#variants button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#271629;border:1px solid #63314e;color:#fff;margin:6px 0;font-size:16px;padding:13px}
+#variants button:hover,#variants button:focus{background:#9a1a40}
+#variants button span{font-size:14px;color:#ffc2cf;font-weight:500;text-align:right}
+#variants #modeBack{justify-content:center;color:#8cf4fa}
+#cover p{color:#cbbad5}
+@media(max-width:620px){#cover:before,#cover:after{display:none}#cover h2 em{left:76%}#cover .actions{gap:4px}#account,#live,#rankOpen,#practiceOpen{padding:9px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#cover h2 i{animation:none}}
+</style>
+<dialog id="variants"><small>SPECIAL EVENT</small><h2>NOAH TAKEOVER</h2><p>Choose a challenge. Each floor starts after a five-second break.</p><div id="modes"></div><button id="modeBack">Back</button></dialog>
+<dialog id="onlinePanel"><small>GLOBAL PRESENCE</small><h2>Who's online?</h2><p id="roster"></p><button id="onlineClose">Back</button></dialog>
+<dialog id="login"><small>WRONG FLOOR / NOAH TAKEOVER</small><h2>Who's riding?</h2>
+<form id="usernameForm"><label>Username<input id="username" maxlength="18" required autocomplete="off" placeholder="Enter a nickname"></label><button>Continue</button></form>
+<p id="loginHint">Use a nickname. When connected, your name, online status and streaks are visible worldwide. One account per browser.</p><div id="players"></div>
+<button class="subtle" id="cancelName" hidden>Back</button></dialog>
+<dialog id="rankings"><small id="scope">THIS DEVICE</small><h2>Leaderboard</h2><div class="actions"><button class="subtle" id="rankNormal">Normal</button><button class="subtle" id="rankNoah">Noah Mode</button></div>
+<table id="leaders"><thead><tr><th>#</th><th>Player</th><th>Current</th><th>Best</th></tr></thead><tbody id="scores"></tbody></table><button id="rankClose">Back to lobby</button></dialog>
+<div id="rest" hidden><span>NEXT FLOOR</span><strong id="upNext"></strong><b id="secondsLeft"></b><div id="result"></div></div>
+<div id="shade" hidden></div><div id="popup" hidden role="status"></div>
+<div id="cover">
+<svg id="liftIcon" viewBox="0 0 84 52" aria-hidden="true"><rect x="18" y="2" width="48" height="48" rx="5" fill="#121b32" stroke="#8195b5" stroke-width="2"/><path d="M24 46V16H60V46Z" fill="#859abe"/><path d="M42 16V46M24 46H60" stroke="#14203b" stroke-width="3"/><path d="M32 12L37 6L42 12ZM44 6L49 12L54 6Z" fill="#ffd183"/><path d="M4 32L9 26L14 32M70 26L75 32L80 26" stroke="#ff6467" stroke-width="3" fill="none"/></svg>
+<div class="lobby-kicker">29 FLOORS &nbsp; / &nbsp; 19 EVENTS</div>
+<h2 aria-label="Wrong Floor, Noah Takeover">WRON<i>G</i><em>NOAH</em><br>FLOOR</h2>
+<div class="actions"><button id="account">Choose player</button><button id="live">Offline • Local scores</button></div><div id="saveNote"></div>
+<div id="medal"></div>
+<button id="start">PLAY NORMAL <span>30 SEC / FLOOR</span></button>
+<button id="event"><small>SPECIAL EVENT</small><strong>NOAH TAKEOVER</strong><span>10 NOAH MODES • PICK YOUR CHAOS</span></button>
+<div class="actions"><button id="rankOpen">Leaderboard</button><button id="practiceOpen">Practice a floor</button></div>
+<p>WASD to move · Mouse to look · Space to jump · L for lobby<br>Touch joystick · Drag to look · Tap Jump</p>
+<div id="practicePanel" hidden><h3>Practice</h3><p>Repeat a floor with any event. Best streaks and titles are paused.</p>
+<label>Floor<select id="pickFloor"></select></label>
+<label>Event<select id="pickEvent"><option value="-1">No event</option></select></label>
+<button id="practice">Enter elevator</button><button id="close">Back</button></div>
+</div>
 <script>
 const T = (()=>{
 /**
@@ -54596,8 +54720,85 @@ const NOAH_SPEED=1.5;
 let exitBarrier=null;
 const scene=new T.Scene();scene.background=new T.Color('#101629');scene.fog=new T.Fog('#101629',35,100);
 const camera=new T.PerspectiveCamera(75,innerWidth/innerHeight,.05,150);camera.rotation.order='YXZ';
+// Reduced-resolution software rasterizer for browsers without WebGL 2.
+// Reuses the same Three scene, camera, depth and UV coordinates (including signs).
+function canvasRenderer(){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+ const vp=new T.Matrix4(),mvp=new T.Matrix4(),textures=new WeakMap();
+ let w,h,img,zbuf,lastDraw=-100;
+ function size(width,height){
+  const scale=Math.min(1,560/width,360/height);
+  w=canvas.width=Math.round(width*scale);h=canvas.height=Math.round(height*scale);
+  canvas.style.width=width+'px';canvas.style.height=height+'px';
+  img=ctx.createImageData(w,h);zbuf=new Float32Array(w*h)
+ }
+ function project(v){const d=1/v[2];return [(1+v[0]*d)*w/2,(1-v[1]*d)*h/2,d,v[3]*d,v[4]*d]}
+ function tri(a,b,c,col,tex){
+  const x0=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0]))),x1=Math.min(w-1,Math.floor(Math.max(a[0],b[0],c[0])));
+  const y0=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1]))),y1=Math.min(h-1,Math.floor(Math.max(a[1],b[1],c[1])));
+  if(x1<x0||y1<y0)return;
+  const bx=b[0]-a[0],by=b[1]-a[1],cx=c[0]-a[0],cy=c[1]-a[1],det=bx*cy-by*cx;
+  if(Math.abs(det)<.00001)return;
+  const data=img.data;
+  for(let y=y0;y<=y1;y++){
+   let l=((x0-a[0])*cy-(y-a[1])*cx)/det,k=((y-a[1])*bx-(x0-a[0])*by)/det;
+   for(let x=x0;x<=x1;x++,l+=cy/det,k-=by/det){
+    const f=1-l-k;if(l<-.00001||k<-.00001||f<-.00001)continue;
+    const i=y*w+x,d=a[2]*f+b[2]*l+c[2]*k;if(d<=zbuf[i])continue;
+    zbuf[i]=d;
+    let r=col[0],g=col[1],blue=col[2];
+    if(tex){
+     const u=(a[3]*f+b[3]*l+c[3]*k)/d,v=(a[4]*f+b[4]*l+c[4]*k)/d;
+     const idx=4*((Math.floor(Math.abs(u)*tex.w)%tex.w)+tex.w*(Math.floor(Math.abs(1-v)*tex.h)%tex.h));
+     r*=tex.data[idx]/255;g*=tex.data[idx+1]/255;blue*=tex.data[idx+2]/255
+    }
+    const j=i*4;data[j]=r;data[j+1]=g;data[j+2]=blue;data[j+3]=255
+   }
+  }
+ }
+ function render(scene,camera){
+  const now=performance.now();if(now-lastDraw<30)return;lastDraw=now;
+  camera.updateMatrixWorld();scene.updateMatrixWorld();vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+  const bg=scene.background.getHex();new Uint32Array(img.data.buffer).fill(0xff000000|((bg&255)<<16)|(bg&65280)|(bg>>16));zbuf.fill(0);
+  scene.traverseVisible(o=>{
+   if(!o.isMesh)return;
+   const g=o.geometry,mat=o.material,pos=g.attributes.position,uv=g.attributes.uv,ind=g.index.array;
+   mvp.multiplyMatrices(vp,o.matrixWorld);const e=mvp.elements;
+   const points=[];
+   for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+    points.push([e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[3]*x+e[7]*y+e[11]*z+e[15],uv.getX(i)*(mat.map?.repeat.x||1),uv.getY(i)*(mat.map?.repeat.y||1)])
+   }
+   if(points.every(a=>a[2]<.05))return;
+   const rgb=mat.color.getHex(),map=mat.map;let tex;
+   if(map){
+    if(!textures.has(map)){const im=map.image;textures.set(map,{w:im.width,h:im.height,data:im.getContext('2d').getImageData(0,0,im.width,im.height).data})}
+    tex=textures.get(map)
+   }
+   for(let i=0;i<ind.length;i+=3){
+    const verts=[points[ind[i]],points[ind[i+1]],points[ind[i+2]]],poly=[];
+    for(let j=0;j<3;j++){
+     const a=verts[j],b=verts[(j+1)%3];
+     if(a[2]>=.05)poly.push(project(a));
+     if((a[2]>=.05)!==(b[2]>=.05)){
+      const t=(.05-a[2])/(b[2]-a[2]);poly.push(project(a.map((n,m)=>n+(b[m]-n)*t)))
+     }
+    }
+    if(poly.length<3)continue;
+    const [a,b,c]=poly;
+    if(mat.side===T.FrontSide&&(b[0]-a[0])*(c[1]-a[1])>(b[1]-a[1])*(c[0]-a[0]))continue;
+    const light=mat.isMeshBasicMaterial?1:(ambient.intensity<.1?.025:[.81,.69,1,.58,.92,.72][Math.floor(i/6)%6]);
+    const col=[(rgb>>16)*light,((rgb>>8)&255)*light,(rgb&255)*light];
+    for(let j=2;j<poly.length;j++)tri(poly[0],poly[j-1],poly[j],col,tex)
+   }
+  });ctx.putImageData(img,0,0)
+ }
+ return {domElement:canvas,setPixelRatio(){},setSize:size,render}
+}
+
 let renderer;
-try{renderer=new T.WebGLRenderer({antialias:false, powerPreference:"high-performance"})}catch{document.querySelector('#cover p').textContent='This browser could not start 3D graphics. Try opening the game in Safari or Chrome.';throw Error('WebGL unavailable')}
+try{renderer=new T.WebGLRenderer({antialias:false, powerPreference:"high-performance"})}
+catch{renderer=canvasRenderer()}
 renderer.setPixelRatio(Math.min(devicePixelRatio,1));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
 const ambient=new T.HemisphereLight(0xc7eaff,0x242036,2.5);scene.add(ambient);const sun=new T.DirectionalLight(0xffdfad,3);sun.position.set(6,15,8);scene.add(sun);
 const level=new T.Group();scene.add(level);let surfaces=[],walls=[],tiles=[],doors=[];
@@ -54605,14 +54806,16 @@ let hazards=[],water=null,gate=null,arenaEntered=false;
 let monster=null,watchEye=null,freezePosition=null,eyeOpen=false;
 let ceiling=null,safeMark=null,safeX=0,safeZ=-12;
 const floorNames=['The broken bridge','Color collapse','Wall of Doom','Flooded Basement','Falling Ceiling',"Don't Move",'Lights Out'];
+const ink=new Map();
 function noahTexture(w=3,h=3){
+ const key=w+':'+h;if(ink.has(key))return ink.get(key);
  const c=document.createElement('canvas');c.width=256;c.height=128;
  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,256,128);
  ctx.fillStyle='#30303b';ctx.font='900 54px sans-serif';ctx.textAlign='center';ctx.fillText('NOAH',128,83);
- const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(Math.max(1,w/2.5),Math.max(1,h/1.25));tex.colorSpace=T.SRGBColorSpace;return tex;
+ const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(Math.max(1,w/2.5),Math.max(1,h/1.25));tex.colorSpace=T.SRGBColorSpace;ink.set(key,tex);return tex;
 }
 function box(group,x,y,z,w,h,d,color,solid=false){
- const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color,map:noahMode?noahTexture(Math.max(w,d),Math.max(h,Math.min(w,d))):null}));
+ const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color,map:(hot||type===24)&&w*d+h>1?noahTexture(Math.max(w,d),Math.max(h,Math.min(w,d))):null}));
  mesh.position.set(x,y,z);group.add(mesh);
  const block={x,y,z,w,h,d,mesh,active:true};
  if(solid)surfaces.push(block);
@@ -54620,7 +54823,7 @@ function box(group,x,y,z,w,h,d,color,solid=false){
 }
 function wall(x,y,z,w,h,d,color){walls.push(box(level,x,y,z,w,h,d,color))}
 function label(text,x,y,z,color='#ffe3aa',rotation=0){
- const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='#172238';g.fillRect(0,0,512,128);g.fillStyle=color;g.font='bold 44px sans-serif';g.textAlign='center';g.fillText(noahMode?'NOAH':text,256,80);
+ const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='#172238';g.fillRect(0,0,512,128);g.fillStyle=color;g.font='bold 44px sans-serif';g.textAlign='center';g.fillText(text,256,80,492);
  const tex=new T.CanvasTexture(c);const m=new T.Mesh(new T.PlaneGeometry(3.8,.95),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));m.position.set(x,y,z);m.rotation.y=rotation;level.add(m);return m;
 }
 const colors=[['RED','#f04c64'],['BLUE','#408cf5'],['GREEN','#53d79d'],['YELLOW','#f7d34d']];
@@ -54630,7 +54833,7 @@ let started=false,phase='lift',remaining=5,type=0,round=0,elapsed=0,cycle=-1,tar
 const player={x:0,y:0,z:2,vy:0,grounded:true};let yaw=0,pitch=-.08;
 const keys=new Set();let stickX=0,stickY=0,jumpQueued=false;
 const cue=document.querySelector('#cue'),timer=document.querySelector('#timer'),floor=document.querySelector('#floor');
-function clearLevel(){ambient.intensity=2.5;sun.intensity=3;scene.background.set('#101629');scene.fog.color.set('#101629');monster=null;watchEye=null;freezePosition=null;eyeOpen=false;level.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});level.clear();exitBarrier=null;surfaces=[];walls=[];tiles=[];doors=[];hazards=[];water=null;gate=null;arenaEntered=false;ceiling=null;safeMark=null}
+function clearLevel(){ink.clear();ambient.intensity=2.5;sun.intensity=3;scene.background.set('#101629');scene.fog.color.set('#101629');monster=null;watchEye=null;freezePosition=null;eyeOpen=false;level.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});level.clear();exitBarrier=null;surfaces=[];walls=[];tiles=[];doors=[];hazards=[];water=null;gate=null;arenaEntered=false;ceiling=null;safeMark=null}
 function elevator(){
  box(level,0,-.3,1,6,.6,6,'#626c80',true);
  wall(-3,2.3,1,.25,4.6,6,'#566071');wall(3,2.3,1,.25,4.6,6,'#566071');wall(0,2.3,4,6,4.6,.25,'#455267');
@@ -54645,7 +54848,7 @@ function elevator(){
  for(let i=0;i<4;i++)box(level,2.82,1.2+i*.22,2,.08,.12,.12,i===0?'#ffbd66':'#8ac8da');
 }
 function build(){
- clearLevel();elevator();
+ clearLevel();elevator();if(type>=7){runFloor=floors[type].make();return}
  box(level,0,-.3,-4,3,.6,4,'#9aabc1',true);
  if(type===0){
   const path=[[0,-8,3],[2,-12,2.7],[-1,-16,2.6],[-3,-20,2.5],[0,-24,2.5],[3,-28,2.6],[0,-32,2.5],[-2,-36,2.5],[0,-40,5]];
@@ -54722,35 +54925,615 @@ function respawn(){Object.assign(player,{x:0,y:0,z:2,vy:0,grounded:true});yaw=0;
 function updateStreak(){
  document.querySelector('#streak').textContent=(noahMode?'NOAH streak ':'Streak ')+streak+' · Best '+bestStreak;
 }
-function finishFloor(survived){
- streak=survived?streak+1:0;
- bestStreak=Math.max(bestStreak,streak);
- try{localStorage.setItem(noahMode?'wrongFloorNoahBestStreak':'wrongFloorBestStreak',String(bestStreak))}catch{}
- updateStreak();startLift();
+// Floor registry. First seven entries use Colin's original builders.
+// Additional builders return a per-step function. Return a reason to lose, set won to clear.
+const floors=floorNames.map((name,i)=>({name,goal:[0,5,6].includes(i)}));
+function add(name,goal,hint,make){floors.push({name,goal,hint,make});floorNames.push(name)}
+const pick=a=>a[Math.floor(Math.random()*a.length)],rand=(a,b)=>a+Math.random()*(b-a);
+const p=player, mint='#55f8bf',red='#ff465d',gold='#ffc663',steel='#435572';
+const block=(...a)=>box(level,...a);
+const pad=(x,z,w,d,c=steel,y=0)=>block(x,y-.25,z,w,.5,d,c,true);
+function sky(c){scene.background.set(c);scene.fog.color.set(c)}
+function orb(x,y,z,r,c){
+ const m=new T.Mesh(new T.SphereGeometry(r,16,12),new T.MeshLambertMaterial({color:c,flatShading:true}));
+ m.position.set(x,y,z);level.add(m);return m
 }
-function startLift(){phase='lift';remaining=5;respawn();type=(type+1+Math.floor(Math.random()*(floorNames.length-1)))%floorNames.length;build();cue.textContent='Barrier locked';floor.textContent=noahMode?'NOAH EVENT • Elevator':'Elevator • Wait for the round';cue.style.borderColor='#607080';camera.position.set(0,1.65,2)}
+function glow(b){b.mesh.material.emissive.copy(b.mesh.material.color).multiplyScalar(.65);return b}
+function near(x,z,w,d){return Math.abs(p.x-x)<w/2+radius&&Math.abs(p.z-z)<d/2+radius}
+function ballHit(m,r){
+ const {x,y,z}=m.position;
+ return Math.hypot(Math.max(0,Math.hypot(x-p.x,z-p.z)-radius),Math.max(0,p.y-y,y-p.y-bodyH))<r
+}
+function push(x,z,dt){moveAxis('x',x*dt);moveAxis('z',z*dt)}
+function room(end=24,c=steel,sides=true,base=true){
+ if(base)pad(0,-(end+4)/2,14,end-4,c);
+ if(sides){
+  for(const s of [-1,1]){
+   wall(s*7,4,-(end+4)/2,.25,8,end-4,'#233149');
+   for(let i=6;i<end;i+=5){
+    block(s*6.82,3.8,-i,.18,7.6,.42,c);
+    glow(block(s*6.69,4.7,-i,.08,2,.21,gold))
+   }
+  }
+  wall(0,4,-end,14,8,.3,'#233149')
+ }
+}
+function finish(z,w=13){
+ glow(block(0,.045,z,w,.07,.64,mint));label('FINISH',0,2.7,z-.6,mint);
+ for(const s of [-1,1])block(s*(w/2-.1),1.45,z,.16,3,.16,mint);
+ return ()=>{if(p.z<=z+.3&&p.grounded&&Math.abs(p.x)<w/2)won=true}
+}
+function grid(cols,rows,step,c){
+ return Array.from({length:cols*rows},(_,i)=>{
+  const col=i%cols,row=Math.floor(i/cols);
+  return Object.assign(pad((col-(cols-1)/2)*step,-6-row*step,step-.08,step-.08,(row+col)%2?c:steel),{row,col})
+ })
+}
+function drop(b,t,delay){
+ const age=t-b.warn;
+ if(age<delay){b.mesh.material.color.set(age>delay*.65?red:gold);return}
+ b.active=false;b.mesh.position.y=b.y-12*(age-delay)**2;b.mesh.visible=age<delay+1
+}
+// A rotating line segment, measured in the same coordinates as its mesh.
+function laser(){
+ const beam=glow(block(0,.43,-14,20,.18,.18,red));
+ block(0,.32,-14,1,.64,1,'#282b42');
+ return t=>{
+  const a=.63*t+.011*t*t;beam.mesh.rotation.y=a;
+  return Math.abs(p.x*Math.sin(a)+(p.z+14)*Math.cos(a))<radius+.09&&p.y<.52&&p.y+bodyH>.34
+ }
+}
+// Staggered telegraphs track a location, lock it, then drop a hazard there.
+function strikes(count,kind,period=3.6){
+ const size=kind==='bolt'?2.1:2.7;
+ const items=Array.from({length:count},(_,i)=>{
+  const mark=glow(block(0,.035,0,size,.05,size,gold)),b=block(0,10,0,size,kind==='bolt'?14:size,size,kind==='bolt'?'#9deaff':kind==='lab'?'#ae88ff':red);
+  if(kind==='lab'&&!b.mesh.material.map)b.mesh.material.map=noahTexture(2,1);
+  mark.mesh.visible=b.mesh.visible=false;
+  return {mark,b,i,cycle:-1}
+ });
+ return t=>{
+  let danger=false;for(const q of items){
+   const u=t-q.i*period/count;if(u<0)continue;
+   const age=u%period,{mark,b}=q;
+   if(q.cycle!==Math.floor(u/period)){
+    q.cycle=Math.floor(u/period);
+    const x=q.i%2?rand(-5,5):p.x,z=q.i%2?Math.max(-22,Math.min(-6,p.z+rand(-4,4))):p.z;
+    mark.mesh.position.set(x,.04,z);b.mesh.position.set(x,12,z)
+   }
+   if(age<1.55&&near(mark.mesh.position.x,mark.mesh.position.z,size,size))danger=true;mark.mesh.visible=age<1.65;mark.mesh.material.color.set(age>1?red:gold);
+   b.mesh.visible=age<1.96&&(kind!=='bolt'||age>=1.55);
+   b.mesh.position.y=b.h/2+Math.max(0,1.55-age)*14;
+   if(b.mesh.visible&&near(b.mesh.position.x,b.mesh.position.z,size,size)&&p.y+bodyH>b.mesh.position.y-b.h/2&&p.y<b.mesh.position.y+b.h/2)return true
+  }
+  cue.textContent=danger?'MOVE! Impact incoming':floors[type].hint;return false
+ }
+}
+add('The Floor Is Lava',false,'Jump between islands before they sink',()=>{
+ sky('#6b2238');const lava=glow(block(0,-1.12,-14,25,.6,30,'#ff571c'));
+ const islands=grid(5,6,3.2,'#a66b51');
+ return t=>{
+  lava.mesh.position.y=-1.12+.09*Math.sin(t*4);
+  for(const b of islands){
+   if(b.warn==null&&p.grounded&&near(b.x,b.z,2.7,2.7))b.warn=t;
+   if(b.warn!=null){
+    if(t-b.warn>7){b.warn=null;b.active=true;b.mesh.visible=true;b.mesh.position.y=b.y;b.mesh.material.color.set(steel)}
+    else drop(b,t,1.85)
+   }
+  }
+  if(p.y<=lava.mesh.position.y+.3)return 'Extra crispy'
+ }
+});
+add('Laser Factory',false,'Jump the red beam • It speeds up',()=>{
+ room(24,'#414757');const sweep=laser();
+ for(let i=0;i<10;i++)block(0,.01,-5-i*2,13.6,.018,.06,'#8793a6');
+ label('SAFETY THIRD',0,4,-23.7,gold);
+ return t=>{if(sweep(t))return 'Laser haircut'}
+});
+add('Disappearing Tiles',true,'Run to green • Tiles last one second',()=>{
+ const tiles=grid(5,11,2.5,'#5293bb'),end=finish(-31,12);
+ return t=>{
+  for(const b of tiles){
+   if(b.warn==null&&p.grounded&&near(b.x,b.z,2.15,2.15))b.warn=t;
+   if(b.warn!=null)drop(b,t,1)
+  }end()
+ }
+});
+add('Avalanche',true,'Dodge the snowballs • Reach green',()=>{
+ sky('#8bb9db');room(40,'#c6eafa');const end=finish(-37);
+ const balls=Array.from({length:6},(_,i)=>{
+  const m=orb(0,1.18,-39,1.18,'#fff');
+  const stripe=block(0,0,0,.18,2.38,.15,'#97badb');m.add(stripe.mesh);
+  return {m,i,last:-1}
+ });
+ return t=>{
+  for(const b of balls){
+   const a=t-b.i*.82;b.m.visible=a>=0;if(a<0)continue;
+   if(Math.floor(a/4.92)!==b.last){b.last=Math.floor(a/4.92);b.m.position.x=pick([-5,-2.5,0,2.5,5])}
+   b.m.position.z=-39+(a%4.92)*7.7;b.m.rotation.x=a*6.5;
+   if(ballHit(b.m,1.18))return 'Snow day canceled'
+  }end()
+ }
+});
+add('Wrong Door',true,'Find the door with two gold lights',()=>{
+ room();const safe=pick([-5,-2.5,0,2.5,5]);
+ for(const x of [-5,-2.5,0,2.5,5]){
+  block(x,1.85,-22,2.25,3.7,.4,pick(['#6e77ae','#ae5567','#329684']));
+  block(x+.65,1.5,-21.72,.25,.25,.2,gold);
+  const n=x===safe?2:pick([1,3]);
+  for(let j=0;j<n;j++)glow(block(x+(j-(n-1)/2)*.5,4,-22,.32,.32,.3,gold))
+ }
+ return ()=>{if(p.z< -21.4){if(Math.abs(p.x-safe)<1.13)won=true;else{p.z=-6;p.x=0;cue.textContent='Janitor closet. Try TWO lights.'}}}
+});
+add('Storm Hall',true,'Dodge the strikes and cross the hall',()=>{
+ room(40,'#434877');sky('#2f3759');const end=finish(-37),zap=strikes(4,'bolt',3);
+ const cloud=glow(block(0,.04,-23,3,.06,5,'#a06bff'));
+ return (t,dt)=>{
+  push(Math.sin(t*2)*3.6,0,dt);cloud.mesh.position.x=5*Math.sin(t*1.6);
+  if(zap(t)||(p.y<.15&&near(cloud.mesh.position.x,-23,3,5)))return 'Weather report: ouch';
+  end()
+ }
+});
+add('Black Hole',false,'Fight the pull • Stay on the outer ring',()=>{
+ sky('#1f1341');
+ for(const s of [-1,1]){pad(0,-14+s*7,20,6,'#6352a1');pad(s*7,-14,6,8,'#40648b')}
+ orb(0,0,-14,3.6,'#090716');
+ const dust=Array.from({length:24},(_,i)=>orb(0,0,0,.1+i%3*.06,i%2?gold:'#b779ff'));
+ return (t,dt)=>{
+  dust.forEach((m,i)=>{let a=i*2.4+t*1.6;m.position.set(3.85*Math.cos(a),.7*Math.sin(a),-14+3.85*Math.sin(a))});
+  const d=Math.hypot(p.x,p.z+14);if(d<3.85)return 'Spaghettified';
+  const v=(1.7+t*.09)/d;push(-p.x*v,-(p.z+14)*v,dt)
+ }
+});
+add('Earthquake',false,'Leave cracked tiles before they fall',()=>{
+ const a=grid(7,8,2.45,'#648677'),queue=[...a];let next=1;
+ return t=>{
+  if(t>=next&&queue.length){
+   const here=queue.findIndex(b=>near(b.x,b.z,2.2,2.2));const b=queue.splice(here>=0&&Math.random()<.32?here:Math.floor(rand(0,queue.length)),1)[0];b.warn=t;next+=.65;
+   b.crack=[-1,1].map(s=>{const c=block(b.x+.21*s,.025,b.z+.5*s,.11,.04,1.25,'#241d2e');c.mesh.rotation.y=s*.55;return c})
+  }
+  for(const b of a)if(b.warn!=null){if(b.active&&near(b.x,b.z,2.2,2.2))cue.textContent='Cracking! Move now!';drop(b,t,1.65);if(!b.active)b.crack.forEach(c=>c.mesh.visible=false)}
+  if(!a.some(b=>b.warn!=null&&b.active&&near(b.x,b.z,2.2,2.2)))cue.textContent='Stay off the cracked tiles';shake=.04*Math.sin(t*27)
+ }
+});
+add('Giant Fan',true,'Shelter behind crates during gusts',()=>{
+ sky('#447797');pad(0,-22,12,36);const end=finish(-37,12);
+ const rotor=new T.Group();level.add(rotor);rotor.position.set(0,3,-41);
+ for(let i=0;i<3;i++)box(rotor,0,0,0,1,10,.4,'#a1d9ee').mesh.rotation.z=i*Math.PI/3;
+ const crates=[[-2,-12],[2,-19],[-2,-26],[2,-33]];
+ for(const [x,z] of crates)wall(x,1.45,z,3,2.9,1.8,'#b68049');
+ return (t,dt)=>{
+  const gust=t%5>3.55;rotor.rotation.z+=dt*(gust?13:4);
+  const safe=crates.some(([x,z])=>Math.abs(p.x-x)<1.6&&p.z>z&&p.z-z<5);
+  cue.textContent=safe?'Sheltered':gust?'GUST! Hold forward':'Run to green • Hide behind crates';
+  if(!safe)push(gust?Math.sin(t*3)*2:0,gust?7.8:1,dt);end()
+ }
+});
+add('Memory Bridge',true,'Memorize the mint path • One tile per row',()=>{
+ const tiles=grid(3,8,2.7,'#524978'),path=[1];
+ for(let i=1;i<8;i++)path.push(pick([0,1,2].filter(k=>Math.abs(k-path[i-1])<=1)));
+ const end=finish(-25,8);
+ return t=>{
+  for(const b of tiles){
+   const ok=b.col===path[b.row];
+   b.mesh.material.color.set(ok&&t<5?mint:steel);
+   if(!ok&&p.grounded&&Math.abs(p.x-b.x)<1.28&&Math.abs(p.z-b.z)<1.28){b.active=false;b.mesh.visible=false;return 'Memory full'}
+  }
+  cue.textContent=t<5?'Path • '+path.map(j=>['L','C','R'][j]).join('  ')+' • '+Math.ceil((5-t)/rate):'Trust your memory • Reach green';end()
+ }
+});
+add('Conveyor Chaos',true,'Jump the gaps and dodge red blocks',()=>{
+ const list=[];
+ for(let i=0;i<7;i++){
+  const z=-6-i*5,dir=i%2?1:-1;
+  pad(0,z,11,4,i%2?'#455a79':'#357577');
+  const chevrons=[];
+  for(let j=-2;j<=2;j++)for(const s of [-1,1]){
+   const b=block(j*2,.02,z+s*.38,.16,.03,1,gold);b.mesh.rotation.y=-s*dir*.66;chevrons.push([b,j])
+  }
+  list.push({z,dir,chevrons,trap:i%2?block(0,.62,z,1.4,1.25,1.3,red):null})
+ }
+ const end=finish(-37,11);
+ return (t,dt)=>{
+  for(const {z,dir,chevrons,trap} of list){
+   for(const [b,j] of chevrons)b.mesh.position.x=2*j+dir*((t*2.7)%2-1);
+   if(p.grounded&&Math.abs(p.z-z)<2.1)push(dir*3.4,0,dt);
+   if(trap){trap.mesh.position.x=4.4*Math.sin(t*1.7+z);if(p.y<1.25&&near(trap.mesh.position.x,z,1.4,1.3))return 'Express delivery'}
+  }end()
+ }
+});
+add('Dodgeball',false,'Dodge the bouncing balls',()=>{
+ room(24,'#358378');block(0,.02,-14,14,.02,.1,'#fff');
+ const a=Array.from({length:5},(_,i)=>({m:orb(-5+i*2.5,1,-21,.79,i%2?gold:red),dx:rand(-3,3),dz:rand(4,6),i}));
+ return (t,dt)=>{
+  for(const b of a){
+   const v=b.m.position;v.x+=b.dx*dt;v.z+=b.dz*dt;
+   if(Math.abs(v.x)>6.05){b.dx=-Math.sign(v.x)*rand(1.5,4);v.x=Math.sign(v.x)*6.05}
+   if(v.z>-5||v.z< -23){b.dz=(v.z>-5?-1:1)*rand(4,6.5);v.z=Math.min(-5,Math.max(-23,v.z))}
+   v.y=.8+1.9*Math.abs(Math.sin(t*3+b.i));if(ballHit(b.m,.79))return 'Picked last in PE'
+  }
+ }
+});
+add('Upside Down',false,'Avoid red strips on both surfaces',()=>{
+ room();block(0,7.25,-14,14,.5,20,'#537b93');
+ const strips=[];
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++)strips.push({b:glow(block(0,i?6.92:.08,-14,1.55,.16,20,red)),i,j});
+ return t=>{
+  const left=(5-t%5)/rate;
+  cue.textContent=left<1.5?'GRAVITY FLIP • '+left.toFixed(1):'Avoid red • '+(inverted?'Ceiling':'Floor');
+  for(const {b,i,j} of strips){
+   b.mesh.position.x=(j?1:-1)*3.5+2.95*Math.sin(t*1.23+i*2+j);
+   if((i?p.y+bodyH>6.84:p.y<.16)&&near(b.mesh.position.x,-14,1.55,20))return 'Wrong side up'
+  }
+ }
+});
+add('The Waiting Room',false,'Please wait. Your wait is important to us.',()=>{
+ room(24,'#716a78');label('NOW SERVING  03',0,3,-23.7);
+ for(const s of [-1,1])for(let i=0;i<6;i++){
+  block(5.8*s,.45,-7-i*2.5,1.5,.85,2,'#53909a');block(6.4*s,1.24,-7-i*2.5,.25,1.1,2,'#397482')
+ }
+ const duck=orb(0,0,-12,.6,gold),beak=block(0,0,-11.4,.42,.2,.42,'#f77d3a');
+ return t=>{duck.position.y=beak.mesh.position.y=remaining<3?1+Math.abs(Math.sin(t*4)):-2;cue.textContent=remaining<3?'Your number is… duck.':'You are #404. Please wait.'}
+});
+add('Elevator Collapse',true,'Keep jumping • Escape the shaft',()=>{
+ room(40,'#535a69',true,false);
+ const a=Array.from({length:9},(_,i)=>pad(0,-6-i*3.8,4.4,3,i%2?steel:'#ac794a'));
+ const end=finish(-37,5),debris=strikes(2,'rock',3.8);
+ return t=>{
+  for(let i=0;i<a.length;i++){
+   const b=a[i];if(i<8){b.x=b.mesh.position.x=Math.sin(t*1.25+i)*1.35;
+    if(t>4+2.7*i){b.warn=4+2.7*i;drop(b,t,1.4)}}
+  }
+  if(debris(t))return 'Out of service';end()
+ }
+});
+// Noah destinations. Labels that provide gameplay clues always stay readable.
+add('Fake Victory',true,'Cross the finish line. Probably.',()=>{
+ room(40);const flag=label('FINISH',0,2.7,-14,mint),line=glow(block(0,.04,-14,13,.05,.5,mint));
+ let n=0;
+ return ()=>{
+  if(p.z<line.z+3&&n<2){
+   n++;line.z=line.mesh.position.z=flag.position.z=n===1?-24:-36;
+   cue.textContent=n===1?'Just kidding. Keep going.':'Okay, this one is real.'
+  }
+  if(p.z<=-35.8&&p.grounded)won=true
+ }
+});
+add('Noah Laboratories',false,'Leave the warning squares • Cubes incoming',()=>{
+ room(24,'#51527b');label('NOAH  /  BATCH 07',0,4,-23.8);
+ for(let i=0;i<5;i++)block(-5+i*2.5,7,-14,1.8,.8,18,'#34415b');
+ const lab=strikes(6,'lab',3.5);
+ return t=>{if(lab(t))return 'You have been cubed'}
+});
+add('Noah Maze',true,'Find the green exit • Red ends reset you',()=>{
+ room(39,'#423660');const end=finish(-36);
+ const mirror=pick([-1,1]),traps=[];
+ for(let i=0;i<5;i++){
+  const s=mirror*(i%2?1:-1),z=-10-i*5.3;
+  wall(-s*1.8,2.4,z,10.4,4.8,.5,'#7655a1');
+  wall(-s*2.5,2.4,z+1.7,.45,4.8,3.2,'#594a83');
+  label('NOAH',-s*1.5,2.1,z+.29);
+  traps.push(glow(block(-s*4.8,.04,z+1.15,3.6,.08,1.7,red)))
+ }
+ return ()=>{if(traps.some(b=>near(b.x,b.z,b.w,b.d)&&p.y<.3)){p.z=-6;p.x=0;cue.textContent='Noah sent you back. Avoid red!'}end()}
+});
+add('Noah Boss Battle',false,'Jump the shockwaves • Dodge the orbs',()=>{
+ room(24,'#62395a');const head=label('NOAH',0,5,-23.6,red);head.scale.setScalar(2.9);
+ const wave=glow(block(0,.3,-23,14,.45,.42,red)),shot=orb(0,1,-22,.68,gold);
+ let cycle=-1;
+ return t=>{
+  head.position.y=5+.46*Math.sin(t*3);wave.mesh.position.z=-24+t%4*6.2;
+  if(Math.floor(t/4)!==cycle){cycle=Math.floor(t/4);shot.position.x=p.x}
+  shot.position.z=-23+(t%4)*5.3;
+  if((p.y<.53&&near(0,wave.mesh.position.z,14,.42))||ballHit(shot,.68))return 'Noah wins this one'
+ }
+});
+add('Noah Universe',true,'Float between planets to the green exit',()=>{
+ sky('#171538');
+ for(let i=0;i<9;i++){
+  const x=i===8?0:Math.sin(i*1.65)*1.75,z=-6-i*4.3;
+  pad(x,z,3.9,3.55,i%2?'#9273cd':'#4da7be');
+  orb((i%2?1:-1)*rand(8,18),rand(-4,10),z,rand(1,4),pick([gold,'#a795ea','#7ee3df']))
+ }
+ for(let i=0;i<4;i++)label('NOAH'[i],(i-1.5)*4,6,-42,gold).scale.setScalar(4);
+ const end=finish(-41,4);return ()=>{end()}
+});
+add('Noah Apocalypse',false,'Jump lasers • Dodge meteors • Fight wind',()=>{
+ room(24,'#6d3542');sky('#63132a');const sweep=laser(),rocks=strikes(3,'rock',4);
+ return (t,dt)=>{shake=.03*Math.sin(31*t);push(Math.sin(t*2)*1.5,0,dt);if(rocks(t)||sweep(t))return 'Noah ended the world'}
+});
+add('Noah Paradise',false,'Relax • Double streak if you stay',()=>{
+ sky('#77cdda');pad(0,-14,25,22,'#f4cd83');block(0,-1,-14,130,.5,130,'#32b4cc');
+ for(const s of [-1,1])for(let i=0;i<3;i++){
+  const z=-9-i*6,x=s*8;
+  block(x,2,z,1,4,1,'#96694e');
+  for(let k=0;k<3;k++)block(x,4,z,5,.5,.9,'#39b57f').mesh.rotation.y=k*Math.PI/3;
+  label('NOAH',x,2,z+.55)
+ }
+ const sunBall=orb(0,7,-40,5,gold);label('NOAH RESORT',0,3,-23);
+ return t=>{sunBall.position.y=8+Math.sin(t);if(remaining<5)cue.textContent='Resort fee waived. Thanks, Noah.'}
+});
+// Event index, shared by the random roll and practice menu.
+const events=['Tiny Mode','Giant Mode','Speedrun','Slippery','Blackout','Super Jump','Low Gravity','High Gravity','Double Trouble','Reverse Controls','Random Teleport','No UI Panic','NOAH MODE','Noah Invasion','Noah Gravity','Noah Tax','Noah Takeover','Noah Blessing','THE NOAH INCIDENT'];
+const $=id=>document.getElementById(id);
+let fx=[],eventName='',practice=false,hot=false,rate=1,bodyH=1.7,radius=.25,shake=0,inverted=false,runFloor=null;
+let vx=0,vz=0,teleAt=0,floating=[],duration=30,reason='',last=[],title='',count=0;
+const has=id=>fx.includes(id);
+// Local profiles are shared only by copies running in the same browser storage.
+const storageKey='wrong-floor.profiles.v1';
+let profiles=[],current=null,selected='',storageOK=true;
+function storageError(){
+ storageOK=false;
+ $('saveNote').textContent=$('loginHint').textContent='Storage unavailable. Scores will last only for this session.';
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
+ if(Array.isArray(saved.players))profiles=saved.players.filter(u=>u&&typeof u.name==='string'&&u.normal&&u.noah);
+ selected=saved.selected||'';
+}catch{storageError()}
+function persist(){
+ try{localStorage.setItem(storageKey,JSON.stringify({players:profiles,selected:current.name}))}catch{storageError()}
+}
+function record(){return noahMode?current.noah:current.normal}
+function choosePlayer(raw){
+ const name=raw.trim().replace(/\s+/g,' ').slice(0,18);
+ if(!name){$('username').value='';$('username').focus();return}
+ current=profiles.find(u=>u.name.toLowerCase()===name.toLowerCase());
+ if(!current){
+  current={name,title:'',normal:{now:0,best:0},noah:{now:0,best:0}};
+  // Carry over unassigned records from the previous edition once.
+  if(!profiles.length)try{
+   current.normal.best=Number(localStorage.getItem('wrongFloorBestStreak'))||0;
+   current.noah.best=Number(localStorage.getItem('wrongFloorNoahBestStreak'))||0;
+   current.title=localStorage.wfTitle||'';
+  }catch{}
+  profiles.push(current)
+ }
+ selected=current.name;persist();syncProfile();title=current.title;showTitle();
+ $('account').textContent=selected+'  ·  Switch player';
+ $('login').close();menuStats()
+}
+function menuStats(){
+ if(!current)return;
+ for(const [id,key,base] of [['start','normal','30 SEC / FLOOR'],['event','noah','10 NOAH MODES • PICK YOUR CHAOS']]){
+  const a=current[key];$(id).querySelector('span').textContent=a.now?'RESUME • STREAK '+a.now+' / BEST '+a.best:base+(a.best?' • BEST '+a.best:'')
+ }
+}
+function askPlayer(){
+ $('username').value=selected;$('cancelName').hidden=!current;$('players').replaceChildren();
+ for(const u of profiles){
+  const b=document.createElement('button');b.textContent=u.name;b.onclick=()=>choosePlayer(u.name);$('players').append(b)
+ }
+ $('login').showModal();$('username').select()
+}
+$('usernameForm').onsubmit=e=>{e.preventDefault();choosePlayer($('username').value)};
+$('login').oncancel=e=>{if(!current)e.preventDefault()};
+$('cancelName').onclick=()=>$('login').close();
+$('account').onclick=askPlayer;
+// Optional Firebase web config. On Firebase Hosting the project is detected automatically.
+const firebaseConfig={"apiKey":"AIzaSyDYuxI4cLLsNDlJor-OLY1YFlOju_b6uKM","authDomain":"wrong-floor-a8db7.firebaseapp.com","databaseURL":"https://wrong-floor-a8db7-default-rtdb.firebaseio.com","projectId":"wrong-floor-a8db7","storageBucket":"wrong-floor-a8db7.firebasestorage.app","messagingSenderId":"159132445839","appId":"1:159132445839:web:ceb972a567a044e9bc14fa"};
+const cloud={ready:false,uid:null,rows:{normal:[],noah:[]},online:{},mode:'normal',save:null};
+function redraw(){
+ const list=Object.values(cloud.online).sort((a,b)=>a.localeCompare(b));
+ $('live').textContent=cloud.ready?list.length+' online':'Offline • Local scores';
+ $('roster').textContent=cloud.ready?(list.join('  ·  ')||'Connecting players…'):'Connect to Firebase to see online players.';
+ $('scope').textContent=cloud.ready?'WORLDWIDE • TOP 100':'THIS DEVICE';
+ if($('rankings').open)leaderboard(cloud.mode)
+}
+function onlineBoard(key){
+ return cloud.rows[key].map(v=>({uid:v.uid,name:v.name,[key]:{best:v.best,now:v.now}}))
+}
+function syncProfile(){
+ if(current&&cloud.save)cloud.save(current)
+}
+async function connect(){
+ let cfg=firebaseConfig;
+ if(!cfg&&location.protocol.startsWith('http')){
+  try{const res=await fetch('/__/firebase/init.json');if(res.ok)cfg=await res.json()}catch{}
+ }
+ if(!cfg?.databaseURL||!cfg.apiKey){redraw();return}
+ $('live').textContent='Connecting…';
+ const cdn='https://www.gstatic.com/firebasejs/11.10.0/firebase-';
+ const [app,auth,db]=await Promise.all(['app','auth','database'].map(k=>import(cdn+k+'.js')));
+ const instance=app.initializeApp(cfg),login=auth.getAuth(instance);
+ await login.authStateReady();
+ const user=login.currentUser||(await auth.signInAnonymously(login)).user;
+ const uid=cloud.uid=user.uid,store=db.getDatabase(instance);
+ const ref=path=>db.ref(store,path);
+ let session=null,connected=false,blocked=false;
+ const fail=err=>{blocked=true;cloud.ready=false;redraw();$('live').textContent='Firebase • '+(err?.code||'Check database rules');$('roster').textContent='Check Realtime Database rules and database URL. Local scores still work.'};
+ // Each tab has its own connection. Disconnecting one tab leaves other tabs online.
+ async function announce(){
+  if(!current||!connected||session)return;
+  const link=session=db.push(ref('presence/'+uid));
+  await db.onDisconnect(link).remove();
+  if(session!==link||!connected)return;
+  await db.set(link,current.name);
+  if(session===link&&!blocked){cloud.ready=true;redraw()}
+ }
+ db.onValue(ref('.info/connected'),snap=>{
+  connected=!!snap.val();
+  if(connected)announce().catch(fail);
+  else{session=null;cloud.ready=false;redraw()}
+ });
+ db.onValue(ref('presence'),snap=>{
+  cloud.online={};snap.forEach(person=>{person.forEach(tab=>{cloud.online[person.key]=tab.val()})});redraw()
+ },fail);
+ for(const k of ['normal','noah']){
+  const top=db.query(ref('scores/'+k),db.orderByChild('best'),db.limitToLast(100));
+  db.onValue(top,snap=>{
+   const rows=[];snap.forEach(row=>{rows.push({...row.val(),uid:row.key})});
+   cloud.rows[k]=rows;redraw()
+  },fail)
+ }
+ // A transaction preserves a higher record when a second tab is open.
+ cloud.save=profile=>{
+  const name=profile.name;
+  if(!session)announce().catch(fail);
+  else if(cloud.ready)db.set(session,name).catch(fail);
+  for(const k of ['normal','noah']){
+   const {now,best}=profile[k];
+   db.runTransaction(ref('scores/'+k+'/'+uid),old=>({name,now,best:Math.max(best,old?.best||0)})).catch(fail)
+  }
+ };
+ syncProfile()
+}
+function leaderboard(key){
+ cloud.mode=key;
+ $('rankNormal').setAttribute('aria-pressed',String(key==='normal'));$('rankNoah').setAttribute('aria-pressed',String(key==='noah'));
+ $('scores').replaceChildren();
+ const sorted=(cloud.ready?onlineBoard(key):[...profiles]).sort((a,b)=>b[key].best-a[key].best||b[key].now-a[key].now||a.name.localeCompare(b.name));
+ sorted.forEach((u,i)=>{
+  const row=document.createElement('tr');if(cloud.ready?u.uid===cloud.uid:u===current)row.className='mine';
+  const dot=cloud.ready&&cloud.online[u.uid]?'🟢 ':'';
+  for(const v of [i+1,dot+u.name,u[key].now,u[key].best]){const td=document.createElement('td');td.textContent=v;row.append(td)}
+  $('scores').append(row)
+ })
+}
+$('live').onclick=()=>{$('onlinePanel').showModal()};
+$('onlineClose').onclick=()=>$('onlinePanel').close();
+connect().catch(err=>{cloud.ready=false;redraw();$('live').textContent='Firebase • '+(err?.code||'Check connection');$('roster').textContent='Check Anonymous sign-in, your web config and network. Local scores still work.'});
+$('rankOpen').onclick=()=>{leaderboard(noahMode?'noah':'normal');$('rankings').showModal()};
+$('rankNormal').onclick=()=>leaderboard('normal');$('rankNoah').onclick=()=>leaderboard('noah');
+$('rankClose').onclick=()=>$('rankings').close();
+
+function showTitle(){$('medal').textContent=title?'★ '+title:''}
+showTitle();
+function fillSelect(id,names){names.forEach((s,i)=>$(id).add(new Option(s,i)))}
+fillSelect('pickFloor',floorNames);fillSelect('pickEvent',events);
+$('practice').onclick=()=>{practice=true;beginMode(false)};
+$('practiceOpen').onclick=()=>{$('practicePanel').hidden=false};
+$('close').onclick=()=>{$('practicePanel').hidden=true};
+// Takeover presets reuse the event engine. Every preset gets red lighting and 1.5x speed.
+const presets=[
+ ['Classic Noah','Original 1.5× takeover',[]],
+ ['Noah Invasion','Floating Noah signs',[13]],
+ ['Noah on Ice','Slide past the traps',[3]],
+ ['Pocket Noah','Start tiny and stay tiny',[0]],
+ ['Noah Tax','Shrink every second',[15]],
+ ['Noah Orbit','Wobbly gravity + invasion',[14,13]],
+ ['Noah After Dark','Blackout + Noah UI',[4,16]],
+ ['Mirror Noah','Reverse left and right',[9]],
+ ['Noah Overdrive','Short timer + invasion',[2,13]],
+ ['THE NOAH INCIDENT','Five effects at once',[13,14,15,16]]
+];
+let variant=0;
+presets.forEach(([name,desc],i)=>{
+ const b=document.createElement('button'),note=document.createElement('span');
+ b.textContent=name;note.textContent=desc;b.append(note);
+ b.onclick=()=>{variant=i;$('variants').close();practice=false;beginMode(true)};
+ $('modes').append(b)
+});
+$('modeBack').onclick=()=>$('variants').close();
+function speed(){return phase==='lift'?1:rate}
+function selectRound(){
+ // 14% Noah destinations including a 1% apocalypse. Skip the last three picks.
+ const chance=Math.random(),pool=floors.map((_,i)=>i).filter(i=>chance<.01?i===27:chance<.14?i>=23&&i!==27:i<23);
+ const fresh=pool.filter(i=>!last.includes(i));
+ type=practice?+$('pickFloor').value:pick(fresh.length?fresh:pool.filter(i=>i!==last.at(-1)))??pick([1,2,3]);
+ last=[...last.slice(-2),type];
+ // Normal runs: 23% standard, 7% Noah (including 0.25% Incident).
+ const r=Math.random();
+ let id=practice?+$('pickEvent').value:r<.0025?18:r<.07?pick([12,13,14,15,16,17]):r<.30?Math.floor(rand(0,12)):-1;
+ if(noahMode&&id>=12)id=-1;
+ fx=id===8?[pick([0,1,3,4,9,11]),pick([2,5,6,7])]:id===18?[12,13,14,15,16]:id<0?[]:[id];
+ if(noahMode)fx=variant===0?[...fx,12]:[12,...presets[variant][2]];
+ eventName=id===18?events[18]:(id===8?'Double Trouble • ':'')+fx.map(i=>events[i]).join(' + ');
+ if(noahMode&&variant!==0)eventName=presets[variant][0];
+ hot=has(12);rate=hot?NOAH_SPEED:1;duration=has(2)?([0,15,24].includes(type)?24:17):30;
+}
+function configure(){
+ $('badge').textContent=eventName;
+ $('badge').hidden=!eventName;
+ document.body.classList.toggle('noah-playing',hot);
+ document.querySelector('h1').textContent=has(16)?'NOAH FLOOR':noahMode?'NOAH TAKEOVER':'WRONG FLOOR';
+ scene.fog.near=has(4)?3:35;scene.fog.far=has(4)?13:100;
+ $('shade').hidden=!has(4);
+ if(has(13))for(let i=0;i<12;i++){
+  const m=label('NOAH',pick([-1,1])*rand(3,7),rand(2,5),-7-i*2,red);
+  m.scale.setScalar(rand(.4,.85));floating.push(m)
+ }
+}
+function popup(msg,accent=false){
+ const b=$('popup');b.textContent=msg;b.classList.toggle('dramatic',accent);b.hidden=!msg
+}
+function applyEffects(dt){
+ const size=has(0)?.56:has(1)?1.48:has(15)?1-.57*elapsed/duration:1;
+ bodyH=1.7*size;radius=.25*size;
+ inverted=type===19&&Math.floor(elapsed/5)%2===1;
+ if(inverted&&p.y+bodyH>7)p.y=7-bodyH;
+ floating.forEach((m,i)=>{m.position.y=2.9+1.4*Math.sin(elapsed*2+i);m.rotation.y=Math.sin(elapsed+i)*.45});
+ $('hud').style.opacity=has(11)&&elapsed%4>3.1?'0':'1';
+ if(has(10)&&elapsed>=teleAt&&p.grounded&&!won&&!(type===5&&elapsed%5>1.7)){
+  teleAt=elapsed+rand(7,11);
+  // Only choose a nearby active platform, avoiding traps and collider interiors.
+  const candidates=surfaces.filter(b=>b.active&&b.z<=-6&&b.warn==null&&(b.d>=10||Math.abs(b.z-p.z)<6)&&b.w>=2&&b.d>=2&&Math.abs(b.y+b.h/2-p.y)<1.2);
+  const b=pick(candidates);
+  if(b&&!eyeOpen){
+   const x=type===13?b.x:b.w>=10?Math.max(-5,Math.min(5,p.x+pick([-3,3]))):b.x;
+   const z=type===13?b.z:b.d>=10?p.z:b.z;
+   if(type===16||type===24){p.x=0;p.z=-6;popup("BLIP!");count=elapsed+.5}else if(!hitWall(x,z)&&!platformAt(x,z)){
+    p.x=x;p.z=z;p.y=b.y+b.h/2;p.vy=0;popup('BLIP!');count=elapsed+.5
+   }
+  }
+ }
+ if(elapsed>count)$('popup').hidden=true;
+}
+function finishFloor(survived){
+ const bonus=1+Number(has(17))+Number(type===28);
+ streak=survived?streak+bonus:0;
+ if(!practice){
+  bestStreak=Math.max(bestStreak,streak);
+  if(survived&&(type>=23||fx.some(i=>i>=12))){
+   if(eventName===events[18]&&!noahMode)title='Noah Witness';
+   else if(title!=='Noah Witness'&&(type===27||!title))title=type===27?'The Wrong Noah':'Noah Survivor';
+   showTitle()
+  }
+  Object.assign(record(),{now:streak,best:bestStreak});current.title=title;persist();syncProfile()
+ }
+ reason=survived?'Cleared! +'+bonus+' streak':reason||'Time’s up';
+ updateStreak();startLift()
+}
+function startLift(){
+ phase='lift';remaining=4;
+ document.querySelector('h1').textContent=noahMode?'NOAH TAKEOVER':'WRONG FLOOR';
+ respawn();vx=vz=shake=0;inverted=false;bodyH=1.7;radius=.25;
+ $('hud').style.opacity='1';$('badge').hidden=true;$('shade').hidden=true;floating=[];runFloor=null;
+ document.body.classList.toggle('noah-playing',noahMode);
+ scene.fog.near=35;scene.fog.far=100;clearLevel();hot=noahMode;elevator();
+ selectRound();cue.style.borderColor='#607080';
+ floor.textContent=(practice?'Practice • ':'Next • ')+floorNames[type];
+ // The elevator clock always uses real seconds, even at Noah speed.
+ remaining=hot?5:4;timer.textContent='0:0'+remaining;
+ cue.textContent='Barrier opens in '+remaining;
+ $('rest').hidden=!hot;$('upNext').textContent=floorNames[type];$('secondsLeft').textContent=remaining;
+ $('result').textContent=reason||'Get ready';
+ popup(hot?'':reason);reason='';camera.position.set(0,1.65,2);camera.rotation.set(pitch,yaw,0,'YXZ')
+}
 function startFloor(){
- exitBarrier.active=false;exitBarrier.mesh.visible=false;exitBarrier.sign.visible=false;
- Object.assign(player,{x:0,y:0,z:type===0?-4:type===1?-7:-6,vy:0,grounded:true});
- yaw=0;pitch=-.08;jumpQueued=false;
- phase='floor';remaining=30;elapsed=0;cycle=-1;round++;
- arenaEntered=true;
- if(gate){gate.active=true;gate.mesh.visible=true;}
- if(type===1){surfaces[1].active=false;surfaces[1].mesh.visible=false;}
- camera.position.set(player.x,1.65,player.z);camera.rotation.set(pitch,yaw,0,'YXZ');
- floor.textContent='Floor '+round+' • '+(noahMode?'NOAH — '+floorNames[type]:floorNames[type]);
- cue.textContent=['Reach the golden platform','Jump on the called color','Fit through the opening','Climb before the water rises','Red marks the safe ceiling hole','Reach FINISH on green before time runs out','Reach FINISH before time runs out — avoid the eyes'][type];
- if(type>=2)updateHazards(0);
+ $('rest').hidden=true;
+ build();exitBarrier.active=false;exitBarrier.mesh.visible=false;exitBarrier.sign.visible=false;
+ Object.assign(p,{x:0,y:0,z:type===0?-4:type===1?-7:-6,vy:0,grounded:true});
+ yaw=0;pitch=type>=7?-.29:-.14;jumpQueued=false;vx=vz=0;teleAt=rand(6,9);
+ phase='floor';remaining=duration;timer.textContent='0:'+Math.ceil(duration/rate);elapsed=0;cycle=-1;round++;arenaEntered=true;
+ if(gate){gate.active=true;gate.mesh.visible=true}
+ if(type===1){surfaces[1].active=false;surfaces[1].mesh.visible=false}
+ configure();count=eventName?2.1:1.35;
+ popup(eventName||floorNames[type],fx.some(i=>i>=12));
+ floor.textContent=(practice?'Practice':(has(16)?'Noah ':'Floor ')+round)+' • '+floorNames[type];
+ cue.textContent=floors[type].hint||['Reach the golden platform','Jump on the called color','Fit through the opening','Climb above the water','Red marks the safe hole','Reach the finish on green','Avoid the eyes and finish'][type];
+ camera.position.set(0,1.65,p.z);camera.rotation.set(pitch,yaw,0,'YXZ')
 }
 function jump(){if(started&&!dead&&player.grounded)jumpQueued=true}
 function hitWall(x,z){
- if(type===4&&ceiling&&phase==='floor'&&ceiling.position.y<player.y+1.7){
+ if(type===4&&ceiling&&phase==='floor'&&ceiling.position.y<player.y+bodyH){
   const sheltered=Math.abs(player.x-safeX)<=1.8&&Math.abs(player.z-safeZ)<=1.8;
   if(sheltered&&(Math.abs(x-safeX)>1.56||Math.abs(z-safeZ)>1.56))return true;
  }
+ if(phase==='floor'&&type>=7&&z> -4.35)return true;
  if(phase==='lift'&&(z< -1.4||z>3.6||Math.abs(x)>2.6))return true;
  if(phase==='floor'&&arenaEntered&&((gate?.active&&z> -4.5)||(type===1&&z> -5.85)||(type===0&&z> -2.7)))return true;
- return walls.some(b=>Math.abs(x-b.x)<b.w/2+.25&&Math.abs(z-b.z)<b.d/2+.25&&player.y<b.y+b.h/2&&player.y+1.7>b.y-b.h/2);
+ return walls.some(b=>Math.abs(x-b.x)<b.w/2+radius&&Math.abs(z-b.z)<b.d/2+radius&&player.y<b.y+b.h/2&&player.y+bodyH>b.y-b.h/2);
 }
 
 function updateHazards(dt){
@@ -54778,7 +55561,7 @@ function updateHazards(dt){
    h.mesh.scale.set(w,height,.8);
    if(Math.abs(player.x-x)<w/2+.23 &&
       Math.abs(player.z-z)<.4+.23 &&
-      player.y<y+height/2 && player.y+1.7>y-height/2)collision=true;
+      player.y<y+height/2 && player.y+bodyH>y-height/2)collision=true;
   });
   const direction=target<0?'LEFT':target>0?'RIGHT':'CENTER';
   cue.textContent=part<2?'Line up with the '+direction+' opening':'Go through the '+direction+' opening';
@@ -54787,7 +55570,7 @@ function updateHazards(dt){
  if(type===3){
   const height=-.5+time*.30;water.mesh.position.y=height;
   cue.textContent='Climb! Water level '+Math.max(0,height).toFixed(1)+' m';
-  return player.y+.8<height;
+  return player.y+bodyH*.47<height;
  }
 
  if(type===5){
@@ -54834,15 +55617,15 @@ function updateHazards(dt){
  const inside=Math.abs(player.x-safeX)<=1.8&&Math.abs(player.z-safeZ)<=1.8;
  if(inside){
   // Solid sides and roof stop movement without hurting a sheltered player.
-  if(bottom<player.y+1.7){
+  if(bottom<player.y+bodyH){
    player.x=Math.max(safeX-1.56,Math.min(safeX+1.56,player.x));
    player.z=Math.max(safeZ-1.56,Math.min(safeZ+1.56,player.z));
   }
-  const headroom=bottom+2.6-1.7;
+  const headroom=bottom+2.6-bodyH;
   if(player.y>headroom){player.y=headroom;player.vy=Math.min(0,player.vy)}
   return false;
  }
- return player.y+1.7>bottom && player.y<bottom+4;
+ return player.y+bodyH>bottom && player.y<bottom+4;
 }
 function arrangeCeiling(){
  const left=safeX-1.8,right=safeX+1.8,near=safeZ+1.8,far=safeZ-1.8;
@@ -54858,7 +55641,7 @@ function arrangeCeiling(){
  ceiling.position.y=7;
 }
 function platformAt(x,z){
- return surfaces.find(b=>b.active&&Math.abs(x-b.x)<b.w/2+.24&&Math.abs(z-b.z)<b.d/2+.24&&player.y<b.y+b.h/2-.02&&player.y+1.7>b.y-b.h/2+.02);
+ return surfaces.find(b=>b.active&&Math.abs(x-b.x)<b.w/2+.24&&Math.abs(z-b.z)<b.d/2+.24&&player.y<b.y+b.h/2-.02&&player.y+bodyH>b.y-b.h/2+.02);
 }
 function moveAxis(axis,amount){
  if(!amount)return;
@@ -54876,13 +55659,13 @@ function moveAxis(axis,amount){
 function update(dt){
  if(!started)return;
  remaining-=dt;
- if(remaining<=0){if(phase==='lift')startFloor();else finishFloor((type!==5&&type!==6)||won);return}
- const seconds=Math.ceil(Math.max(0,remaining)/(noahMode?NOAH_SPEED:1));
- if(phase==='lift')cue.textContent='Barrier opens in '+seconds;
- timer.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ if(remaining<=1e-9){if(phase==='floor'&&p.y<-.05){reason='Lost in the void';finishFloor(false);return}if(phase==='lift')startFloor();else finishFloor(!floors[type].goal||won);return}
+ const seconds=Math.ceil(Math.max(0,remaining)/speed());
+ if(phase==='lift'){if(hot)$('secondsLeft').textContent=seconds;cue.textContent='Barrier opens in '+seconds;if(remaining<2.4)$('popup').hidden=true}
+ timer.textContent=(phase==='floor'&&has(16)?'NOAH ':'')+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
  doors.forEach((b,i)=>{const desired=(i===0?-1:1)*(phase==='lift'?.75:2.2);b.mesh.position.x+=(desired-b.mesh.position.x)*Math.min(1,dt*5)});
  if(phase==='floor'){
-  elapsed+=dt;
+  elapsed+=dt;applyEffects(dt);
   if(type===1){
    const next=Math.floor(elapsed/9),part=elapsed%9;
    if(next!==cycle){cycle=next;target=Math.floor(Math.random()*4)}
@@ -54890,7 +55673,7 @@ function update(dt){
    tiles.forEach(t=>{t.active=!dropping||t.color===target;t.sign.visible=t.active;t.mesh.position.y+=((t.active?-.25:-14)-t.mesh.position.y)*Math.min(1,dt*7)});
    // The entrance disappears once the color rounds begin.
    surfaces[1].active=false;surfaces[1].mesh.visible=false;
-   if(!dead)cue.textContent=dropping?'Stay on '+colors[target][0]+'!':'Jump on '+colors[target][0]+' · '+Math.max(0,Math.ceil(4-part));
+   if(!dead)cue.textContent=dropping?'Stay on '+colors[target][0]+'!':'Jump on '+colors[target][0]+' · '+Math.max(0,Math.ceil((4-part)/rate));
    cue.style.borderColor=colors[target][1];
   }
  }
@@ -54898,29 +55681,41 @@ function update(dt){
  let forward=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-stickY;
  let right=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+stickX;
  const length=Math.max(1,Math.hypot(forward,right));forward/=length;right/=length;
- const dx=(Math.cos(yaw)*right-Math.sin(yaw)*forward)*5.5*dt,dz=(-Math.sin(yaw)*right-Math.cos(yaw)*forward)*5.5*dt;
- moveAxis('x',dx);moveAxis('z',dz);
- if(jumpQueued&&player.grounded){player.vy=7.4;player.grounded=false}jumpQueued=false;
- const old=player.y;player.vy-=19*dt;player.y+=player.vy*dt;player.grounded=false;
- for(const b of surfaces){const top=b.y+b.h/2;if(b.active&&Math.abs(player.x-b.x)<b.w/2+.16&&Math.abs(player.z-b.z)<b.d/2+.16&&player.vy<=0&&old>=top-.03&&player.y<=top){player.y=top;player.vy=0;player.grounded=true}}
+ const live=phase==='floor',sliding=live&&has(3);
+ if(live&&has(9))right*=-1;
+ const blend=sliding?1-Math.exp(-dt*5):1;
+ vx+=((Math.cos(yaw)*right-Math.sin(yaw)*forward)*5.5-vx)*blend;
+ vz+=((-Math.sin(yaw)*right-Math.cos(yaw)*forward)*5.5-vz)*blend;
+ moveAxis('x',vx*dt);moveAxis('z',vz*dt);
+ const g=!live?19:has(14)?12+2*Math.sin(elapsed*3):has(6)||type===26?13:has(7)?24:19;
+ if(jumpQueued&&player.grounded){player.vy=(inverted?-1:1)*(live&&has(5)?10:7.4);player.grounded=false}jumpQueued=false;
+ const old=player.y;player.vy+=(inverted?g:-g)*dt;player.y+=player.vy*dt;player.grounded=false;
+ if(live&&type===19&&p.y+bodyH>=7){p.y=7-bodyH;p.vy=0;p.grounded=inverted}
+  for(const b of surfaces){const top=b.y+b.h/2;if(b.active&&Math.abs(player.x-b.x)<b.w/2+.16&&Math.abs(player.z-b.z)<b.d/2+.16&&player.vy<=0&&old>=top-.03&&player.y<=top){player.y=top;player.vy=0;player.grounded=true}}
  if(player.vy>0){
   for(const b of surfaces){
    const bottom=b.y-b.h/2;
-   if(b.active&&Math.abs(player.x-b.x)<b.w/2+.24&&Math.abs(player.z-b.z)<b.d/2+.24&&old+1.7<=bottom+.01&&player.y+1.7>=bottom){
-    player.y=bottom-1.7;player.vy=0;
+   if(b.active&&Math.abs(player.x-b.x)<b.w/2+.24&&Math.abs(player.z-b.z)<b.d/2+.24&&old+bodyH<=bottom+.01&&player.y+bodyH>=bottom){
+    player.y=bottom-bodyH;player.vy=0;
    }
   }
  }
  if(phase==='lift'&&player.y>2.65){player.y=2.65;player.vy=Math.min(0,player.vy)}
- if(player.y< -13){finishFloor(false);return}
- if(phase==='floor'&&updateHazards(dt)){finishFloor(false);return}
- if(type===0&&phase==='floor'&&player.z< -38&&player.grounded){won=true;cue.textContent='Obby complete! Explore until the next floor'}
- camera.position.set(player.x,player.y+1.65,player.z);camera.rotation.set(pitch,yaw,0,'YXZ');
+ if(player.y< -6){reason='Lost in the void';finishFloor(false);return}
+ if(live){
+  shake=0;
+  const hit=type<7?(updateHazards(dt)?'Caught by the floor':''):runFloor(elapsed,dt);
+  if(hit){reason=hit;finishFloor(false);return}
+  if(type===0&&p.z<-38&&p.grounded)won=true;
+  if(won){finishFloor(true);return}
+ }
+ camera.position.set(p.x+shake,p.y+(inverted?.18:bodyH-.12),p.z);
+ camera.rotation.set(pitch,yaw,shake*.28,'YXZ');
 }
 async function lockMouse(){
  if(!started)return;
  try{await renderer.domElement.requestPointerLock?.()}
- catch{document.querySelector('#note').textContent='Mouse lock unavailable here. Open this file in a browser; drag to look.'}
+ catch{document.querySelector('#note').textContent='Drag to look · WASD to move · Space to jump · L for lobby'}
 }
 renderer.domElement.onclick=e=>{if(e.pointerType!=='touch')lockMouse()};
 document.addEventListener('pointerlockchange',()=>{
@@ -54928,7 +55723,7 @@ document.addEventListener('pointerlockchange',()=>{
  document.querySelector('#note').textContent=document.pointerLockElement?'WASD to move · Mouse to look · Space to jump · Esc to release':'Click the game to lock your mouse · Drag on iPad to look';
 });
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement){yaw-=e.movementX*.0025;pitch=Math.max(-1.4,Math.min(1.4,pitch-e.movementY*.0025))}});
-window.onkeydown=e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)jump()};
+window.onkeydown=e=>{if(!started)return;if(e.code==="KeyL"){$("lobby-back").click();return}if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)jump()};
 window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>{keys.clear();stickX=stickY=0};
 let lookId=null,lastX=0,lastY=0;
 renderer.domElement.onpointerdown=e=>{if(document.pointerLockElement)return;lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(lookId)};
@@ -54940,22 +55735,24 @@ stick.onpointerdown=e=>{stickId=e.pointerId;stick.setPointerCapture(stickId);mov
 stick.onpointerup=stick.onpointercancel=()=>{stickId=null;stickX=stickY=0;knob.style.transform=''};
 document.querySelector('#jump').onpointerdown=e=>{e.preventDefault();jump()};
 function beginMode(enabled){
- noahMode=enabled;streak=0;round=0;keys.clear();stickX=stickY=0;knob.style.transform='';
- try{bestStreak=Number(localStorage.getItem(noahMode?'wrongFloorNoahBestStreak':'wrongFloorBestStreak'))||0}catch{bestStreak=0}
+ $('practicePanel').hidden=true;last=[];reason='';noahMode=enabled;streak=0;round=0;keys.clear();stickX=stickY=0;knob.style.transform='';
+ if(!current){askPlayer();return} streak=practice?0:record().now;bestStreak=practice?0:record().best;
  document.body.classList.toggle('noah-playing',noahMode);
- document.querySelector('h1').textContent=noahMode?'NOAH MODE • EVENT':'WRONG FLOOR';
+ document.querySelector('h1').textContent=noahMode?'NOAH TAKEOVER':'WRONG FLOOR';
  started=true;document.querySelector('#cover').style.display='none';document.querySelector('#lobby-back').hidden=false;
  updateStreak();startLift();if(matchMedia('(any-pointer:fine)').matches)lockMouse();
 }
-document.querySelector('#start').onclick=()=>beginMode(false);
-document.querySelector('#event').onclick=()=>beginMode(true);
-document.querySelector('#lobby-back').onclick=()=>{started=false;keys.clear();stickX=stickY=0;jumpQueued=false;document.exitPointerLock?.();document.body.classList.remove('noah-playing');document.querySelector('#cover').style.display='grid';document.querySelector('#lobby-back').hidden=true;};
+document.querySelector('#start').onclick=()=>{practice=false;beginMode(false)};
+document.querySelector('#event').onclick=()=>$('variants').showModal();
+document.querySelector('#lobby-back').onclick=()=>{$('rest').hidden=true;menuStats();started=false;keys.clear();stickX=stickY=0;jumpQueued=false;document.exitPointerLock?.();document.body.classList.remove('noah-playing');document.querySelector('#cover').style.display='grid';document.querySelector('#lobby-back').hidden=true;};
 window.onresize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)};
 let previous=performance.now(),accumulator=0;
 function frame(now){
- accumulator+=Math.min(.05,(now-previous)/1000)*(noahMode?NOAH_SPEED:1);previous=now;
- while(accumulator>=1/120){update(1/120);accumulator-=1/120}
- renderer.render(scene,camera);requestAnimationFrame(frame);
+ accumulator+=Math.min(.2,(now-previous)/1000)*speed();previous=now;
+ while(accumulator>=1/120){
+  const before=speed();update(1/120);accumulator=(accumulator-1/120)*speed()/before
+ }
+ if(started)renderer.render(scene,camera);requestAnimationFrame(frame);
 }
-updateStreak();build();camera.position.set(0,1.65,2);requestAnimationFrame(frame);
+updateStreak();elevator();camera.position.set(0,1.65,2);requestAnimationFrame(frame);askPlayer();
 </script></html>
